@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Harvey &amp; Mari Grace — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     :root {
       --maroon: #651826;
@@ -24,7 +27,7 @@
       min-height: 100dvh;
       background: var(--ivory);
       color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       overflow-x: hidden;
       text-align: center;
     }
@@ -39,7 +42,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+      padding: max(28px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
       background: radial-gradient(circle at top, var(--maroon-mid) 0%, var(--maroon-deep) 80%);
       color: var(--ivory);
       touch-action: manipulation;
@@ -117,11 +120,11 @@
     .open-cta {
       border: 1px solid var(--gold);
       background: transparent;
-      color: var(--ivory);
-      padding: 12px 28px;
-      font-family: Georgia, serif;
-      font-size: 14px;
-      letter-spacing: 0.14em;
+      color: #e8cfa0;
+      padding: 13px 32px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 16px;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       cursor: pointer;
       touch-action: manipulation;
@@ -138,15 +141,15 @@
       color: var(--maroon-deep);
       padding: 8px 12px;
       border-radius: 999px;
-      font-family: Georgia, serif;
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
       cursor: pointer;
     }
 
     /* Main Sections */
     main section {
-      padding: 64px 24px;
+      padding: 68px 24px;
       max-width: 100%;
     }
 
@@ -166,20 +169,44 @@
       color: #f3dfc0;
     }
 
-    section.dark .rule {
-      background: rgba(198, 164, 108, 0.55);
+    .script-title {
+      font-family: "Great Vibes", Georgia, cursive;
+      font-weight: normal;
+      font-size: 46px;
+      line-height: 1.15;
+      color: var(--maroon-deep);
+      margin: 0 0 18px;
     }
 
-    h1 {
+    section.dark .script-title {
+      color: #e8cfa0;
+    }
+
+    .couple-names {
+      font-family: "Great Vibes", Georgia, cursive;
       font-weight: normal;
-      font-size: 38px;
-      letter-spacing: 0.04em;
-      margin: 10px 0 8px;
+      font-size: 54px;
+      line-height: 1.08;
       color: var(--maroon-deep);
+      margin: 14px 0 18px;
+    }
+
+    .couple-names .amp {
+      display: block;
+      font-size: 38px;
+      margin: 4px 0;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 6px;
     }
 
     h2 {
-      font-weight: normal;
+      font-weight: 500;
       font-size: 28px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -188,7 +215,7 @@
     }
 
     h3 {
-      font-weight: normal;
+      font-weight: 500;
       font-size: 16px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -197,9 +224,40 @@
     }
 
     p {
-      font-size: 16px;
+      font-size: 18px;
       line-height: 1.65;
       margin: 0 0 10px;
+    }
+
+    /* Gold Diamond Divider */
+    .diamond-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      max-width: 240px;
+      margin: 24px auto;
+    }
+
+    .diamond-rule::before,
+    .diamond-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .diamond-rule::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .diamond-rule i {
+      display: block;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      margin: 0 8px;
     }
 
     i.rule {
@@ -208,6 +266,10 @@
       height: 1px;
       background: var(--gold);
       margin: 24px auto;
+    }
+
+    section.dark i.rule {
+      background: rgba(198, 164, 108, 0.55);
     }
 
     /* Countdown */
@@ -228,8 +290,8 @@
 
     .count b {
       display: block;
-      font-weight: normal;
-      font-size: 30px;
+      font-weight: 400;
+      font-size: 32px;
       color: var(--maroon-deep);
       letter-spacing: 0.02em;
       margin-bottom: 2px;
@@ -277,371 +339,3 @@
     #scratch-canvas {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: grab;
-      transition: opacity 0.45s ease;
-    }
-
-    #scratch-canvas.is-revealed {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .reveal-btn {
-      margin-top: 10px;
-      border: none;
-      background: transparent;
-      color: var(--maroon);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* Motif Swatches */
-    .sw {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .sw i {
-      display: block;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(243, 223, 192, 0.55);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    /* RSVP Button */
-    .btn {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 13px 28px;
-      border: 1px solid var(--maroon-deep);
-      background: var(--maroon-deep);
-      color: var(--ivory);
-      text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .btn:hover {
-      background: transparent;
-      color: var(--maroon-deep);
-    }
-  </style>
-</head>
-<body>
-  <!-- Upload your downloaded MP3 to the repo root as: music.mp3 -->
-  <audio id="bg-audio" preload="auto" loop playsinline>
-    <source src="./music.mp3" type="audio/mpeg" />
-  </audio>
-
-  <button id="music-btn" class="music-toggle" type="button" aria-label="Toggle music">Music: Off</button>
-
-  <!-- Welcome Photobooth Dispenser Screen -->
-  <div id="envelope-overlay" role="button" tabindex="0" aria-label="Open wedding invitation">
-    <div class="dispenser-wrap">
-      <div style="font-style:italic;font-size:18px;color:#f3dfc0;">The Wedding of</div>
-      <div style="font-size:15px;letter-spacing:0.2em;margin-top:6px;">HARVEY &amp; MARI GRACE</div>
-      <div class="dispenser-slot"></div>
-      <div class="welcome-strip-mask">
-        <div class="welcome-strip-preview">
-          <!-- Upload your photostrip image to the repo root as: photostrip.jpg -->
-          <img
-            id="welcome-strip-img"
-            src="./photostrip.jpg"
-            alt="Harvey and Mari Grace photostrip"
-          />
-          <div class="strip-caption">HM · 2028</div>
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align:center;">
-      <div style="font-size:13px;letter-spacing:0.14em;opacity:0.85;margin-bottom:14px;">FLOR’S GARDEN, PHILIPPINES</div>
-      <button id="open-btn" class="open-cta" type="button">Tap to Open Invitation</button>
-    </div>
-  </div>
-
-  <main>
-    <section>
-      <p style="letter-spacing:0.18em;font-size:12px;color:var(--maroon);">GARDEN CELEBRATION</p>
-      <h1>Harvey &amp; Mari Grace</h1>
-      <p><strong>Flor’s Garden</strong>, Philippines</p>
-
-      <div class="scratch-section" aria-label="Scratch to reveal wedding date">
-        <div class="scratch-label">Scratch to Reveal the Date</div>
-        <div class="scratch-card" id="scratch-card">
-          <p class="date-line-primary">SATURDAY, THE EIGHTEENTH OF MARCH</p>
-          <p class="date-line-secondary">TWO THOUSAND AND TWENTY-EIGHT</p>
-          <canvas id="scratch-canvas"></canvas>
-        </div>
-        <button id="reveal-date-btn" class="reveal-btn" type="button">Tap to reveal instantly</button>
-      </div>
-    </section>
-
-    <section>
-      <h2>The Celebration</h2>
-      <div class="count">
-        <div><b id="cd-days">--</b>days</div>
-        <div><b id="cd-hours">--</b>hours</div>
-        <div><b id="cd-mins">--</b>minutes</div>
-        <div><b id="cd-secs">--</b>seconds</div>
-      </div>
-      <i class="rule"></i>
-      <h3>Four o’clock</h3><p>Garden ceremony</p>
-      <h3>Golden hour</h3><p>Cocktails</p>
-      <h3>Evening</h3><p>Dinner under the string lights</p>
-    </section>
-
-    <section class="dark">
-      <h2>Attire</h2><p>Black tie</p>
-      <h3>Ladies</h3><p>Long gowns</p>
-      <h3>Gentlemen</h3><p>Tuxedo or formal barong</p><i class="rule"></i>
-      <p>As we celebrate on the lawn, block heels are kindly advised.</p>
-      <h3>Our motif</h3>
-      <div class="sw">
-        <i style="background:#3f0a14" title="#3f0a14"></i>
-        <i style="background:#651826" title="#651826"></i>
-        <i style="background:#852a3a" title="#852a3a"></i>
-        <i style="background:#a4505d" title="#a4505d"></i>
-      </div>
-    </section>
-
-    <section>
-      <h2>A Note on Gifts</h2>
-      <p>Your presence is the greatest gift of all.</p><i class="rule"></i>
-      <p>Should you wish to honor us further, a monetary gift would be most gratefully received. As we make our home in Qatar, we are unable to carry many presents back with us.</p>
-    </section>
-
-    <section>
-      <h2>Kindly Reply</h2>
-      <p id="by">at your earliest convenience</p>
-      <!-- Replace the href below with your Google Form / RSVP link -->
-      <a class="btn" id="rsvp" href="https://forms.google.com" target="_blank" rel="noopener">Reply to this invitation</a>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      const overlay = document.getElementById("envelope-overlay");
-      const openBtn = document.getElementById("open-btn");
-      const musicBtn = document.getElementById("music-btn");
-      const audioEl = document.getElementById("bg-audio");
-      const stripImg = document.getElementById("welcome-strip-img");
-
-      // Show a clean SVG placeholder if photostrip.jpg isn't uploaded yet
-      if (stripImg) {
-        stripImg.addEventListener("error", function () {
-          stripImg.src =
-            "data:image/svg+xml;charset=UTF-8," +
-            encodeURIComponent(
-              '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="320" viewBox="0 0 160 320">' +
-                '<rect width="160" height="320" fill="#efe6dc"/>' +
-                '<rect x="10" y="10" width="140" height="68" fill="#d9c6b8"/>' +
-                '<rect x="10" y="88" width="140" height="68" fill="#ccb5a4"/>' +
-                '<rect x="10" y="166" width="140" height="68" fill="#d9c6b8"/>' +
-                '<rect x="10" y="244" width="140" height="68" fill="#ccb5a4"/>' +
-                '<text x="80" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#3f0a14">Upload photostrip.jpg</text>' +
-              "</svg>"
-            );
-        }, { once: true });
-      }
-
-      let opened = false;
-      let musicPlaying = false;
-      let audioCtx = null;
-      let chimeTimer = null;
-
-      function startFallbackChime() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return false;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(function () {});
-        }
-        const notes = [261.63, 329.63, 392.0, 523.25];
-        let step = 0;
-
-        function playNote() {
-          if (!musicPlaying || !audioCtx) return;
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(notes[step % notes.length], now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.03, now + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 1.45);
-          step += 1;
-        }
-
-        playNote();
-        clearInterval(chimeTimer);
-        chimeTimer = setInterval(playNote, 1500);
-        return true;
-      }
-
-      function enableMusic() {
-        try {
-          if (audioEl && audioEl.querySelector("source")) {
-            const p = audioEl.play();
-            if (p && typeof p.then === "function") {
-              p.then(function () {
-                musicPlaying = true;
-                musicBtn.textContent = "Music: On";
-              }).catch(function () {
-                musicPlaying = startFallbackChime();
-                musicBtn.textContent = musicPlaying ? "Music: On" : "Music: Off";
-              });
-              return;
-            }
-          }
-          musicPlaying = startFallbackChime();
-          musicBtn.textContent = musicPlaying ? "Music: On" : "Music: Off";
-        } catch (err) {
-          musicPlaying = false;
-          musicBtn.textContent = "Music: Off";
-        }
-      }
-
-      function stopMusic() {
-        musicPlaying = false;
-        clearInterval(chimeTimer);
-        try { audioEl.pause(); } catch (err) {}
-        musicBtn.textContent = "Music: Off";
-      }
-
-      function openInvite() {
-        if (opened) return;
-        opened = true;
-        enableMusic();
-        overlay.classList.add("is-opening");
-        setTimeout(function () {
-          overlay.classList.add("is-done");
-        }, 380);
-        setTimeout(function () {
-          overlay.style.display = "none";
-          initScratchCard();
-        }, 1100);
-      }
-
-      overlay.addEventListener("click", openInvite);
-      openBtn.addEventListener("click", function (e) { e.stopPropagation(); openInvite(); });
-
-      musicBtn.addEventListener("click", function () {
-        if (musicPlaying) stopMusic();
-        else enableMusic();
-      });
-
-      // Scratch-to-reveal date foil
-      const scratchCard = document.getElementById("scratch-card");
-      const canvas = document.getElementById("scratch-canvas");
-      const revealBtn = document.getElementById("reveal-date-btn");
-      let scratchReady = false;
-      let isDrawing = false;
-      let revealed = false;
-
-      function initScratchCard() {
-        if (scratchReady || !canvas || !scratchCard) return;
-        scratchReady = true;
-        const rect = scratchCard.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        const ctx = canvas.getContext("2d");
-        ctx.scale(dpr, dpr);
-
-        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-        grad.addColorStop(0, "#d7be8f");
-        grad.addColorStop(0.5, "#c6a46c");
-        grad.addColorStop(1, "#a8844c");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, rect.width, rect.height);
-
-        ctx.fillStyle = "#3f0a14";
-        ctx.font = "600 13px Georgia, serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("SCRATCH FOIL TO REVEAL DATE", rect.width / 2, rect.height / 2);
-      }
-
-      function revealDate() {
-        if (revealed) return;
-        revealed = true;
-        canvas.classList.add("is-revealed");
-        revealBtn.textContent = "Date revealed";
-      }
-
-      function scratchAt(clientX, clientY) {
-        if (revealed) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
-        const ctx = canvas.getContext("2d");
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2);
-        ctx.fill();
-
-        const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let cleared = 0;
-        for (let i = 3; i < img.length; i += 16) {
-          if (img[i] === 0) cleared += 1;
-        }
-        const total = img.length / 16;
-        if (total > 0 && cleared / total > 0.45) {
-          revealDate();
-        }
-      }
-
-      canvas.addEventListener("pointerdown", function (e) {
-        initScratchCard();
-        isDrawing = true;
-        scratchAt(e.clientX, e.clientY);
-      });
-      window.addEventListener("pointermove", function (e) {
-        if (!isDrawing) return;
-        scratchAt(e.clientX, e.clientY);
-      });
-      window.addEventListener("pointerup", function () {
-        isDrawing = false;
-      });
-      revealBtn.addEventListener("click", function () {
-        initScratchCard();
-        revealDate();
-      });
-
-      // Live Countdown (4:00 PM PH time, March 18, 2028)
-      const target = new Date("2028-03-18T16:00:00+08:00").getTime();
-      const elD = document.getElementById("cd-days");
-      const elH = document.getElementById("cd-hours");
-      const elM = document.getElementById("cd-mins");
-      const elS = document.getElementById("cd-secs");
-
-      function tick() {
-        const diff = Math.max(0, target - Date.now());
-        elD.textContent = String(Math.floor(diff / 86400000));
-        elH.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-        elM.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-        elS.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      }
-      tick();
-      setInterval(tick, 1000);
-    })();
-  </script>
-</body>
-</html>
