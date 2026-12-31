@@ -1,1295 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Mari Grace &amp; Harvey — March 18, 2028</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mari Grace &amp; Harvey — Wedding Invitation</title>
+  <style>
+    :root {
+      --maroon: #5a1f29;
+      --maroon-dark: #3e131b;
+      --ivory: #f7f3ec;
+      --gold: #c6a46c;
+      --ink: #2b211e;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    <!-- Google Fonts: Elegant Script & Classic Serif -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        maroon: '#591822',
-                        burgundy: '#4B141C',
-                        wine: '#360D14',
-                        wax: '#7B252E',
-                        ivory: '#FAF6F0',
-                        cream: '#F3ECE2',
-                        gold: '#C9A86A',
-                        goldLight: '#E6CFA0',
-                        goldDark: '#9A783C',
-                        sage: '#6E7F68',
-                        sageLight: '#E8ECE6',
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        display: ['"Playfair Display"', 'Georgia', 'serif'],
-                        script: ['"Great Vibes"', '"Pinyon Script"', 'cursive'],
-                        body: ['"Lora"', 'Georgia', 'serif'],
-                    }
-                }
-            }
-        };
-    </script>
+    /* Envelope Splash */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+      background: radial-gradient(circle at top, #fbf8f3 0%, var(--ivory) 70%);
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: opacity 0.55s ease, transform 0.65s ease;
+      -webkit-transition: opacity 0.55s ease, -webkit-transform 0.65s ease;
+    }
 
-    <style>
-        /* ==========================================
-           BASE & COTTON PAPER TEXTURE
-           ========================================== */
-        html {
-            scroll-behavior: smooth;
-            background-color: #260A0F;
-        }
-        body {
-            background-color: #260A0F;
-            color: #360D14;
-            font-family: 'Lora', Georgia, serif;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-            margin: 0;
-        }
-        body.envelope-closed {
-            overflow: hidden;
-            height: 100vh;
-            height: 100dvh;
-        }
+    #envelope-overlay.is-opening .flap {
+      transform: rotateX(-165deg);
+      -webkit-transform: rotateX(-165deg);
+    }
 
-        /* Warm ivory cotton paper look */
-        .cotton-paper {
-            background-color: #FAF6F0;
-            background-image:
-                radial-gradient(ellipse at 25% 15%, rgba(201, 168, 106, 0.09) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 85%, rgba(110, 127, 104, 0.08) 0%, transparent 50%),
-                repeating-linear-gradient(0deg, rgba(120, 95, 70, 0.018) 0px, rgba(120, 95, 70, 0.018) 1px, transparent 1px, transparent 3px),
-                repeating-linear-gradient(90deg, rgba(120, 95, 70, 0.014) 0px, rgba(120, 95, 70, 0.014) 1px, transparent 1px, transparent 3px);
-        }
+    #envelope-overlay.is-done {
+      opacity: 0;
+      transform: translateY(-24px);
+      -webkit-transform: translateY(-24px);
+      pointer-events: none;
+    }
 
-        .invite-shell {
-            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.58);
-        }
+    .flap-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 220px;
+      perspective: 1000px;
+      -webkit-perspective: 1000px;
+    }
 
-        /* ==========================================
-           VINTAGE ENVELOPE OPENING OVERLAY
-           ========================================== */
-        #envelope-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #260A0F;
-            cursor: pointer;
-            opacity: 1;
-            transition: opacity 0.85s ease 0.9s;
-        }
-        #envelope-overlay.is-opening {
-            pointer-events: none;
-            opacity: 0;
-        }
+    .flap {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      -webkit-transform-origin: top center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-transition: -webkit-transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 28px;
+      color: #e8cfa0;
+      text-align: center;
+    }
 
-        .envelope-card {
-            position: relative;
-            width: 100%;
-            max-width: 480px;
-            height: 100vh;
-            height: 100dvh;
-            max-height: 920px;
-            overflow: hidden;
-            perspective: 1400px;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
-        }
-        #envelope-overlay.is-opening .envelope-card {
-            transform: translateY(28px) scale(0.97);
-        }
+    .seal-btn {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 207, 160, 0.65);
+      background: radial-gradient(circle at 35% 30%, #8c3b48, var(--maroon-dark) 75%);
+      color: #f3dfc0;
+      font-family: Georgia, serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      box-shadow: 0 10px 24px rgba(43, 33, 30, 0.28);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
 
-        /* Maroon Triangular Envelope Flap */
-        .envelope-flap-wrap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 46%;
-            transform-origin: top center;
-            transform-style: preserve-3d;
-            transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1);
-            z-index: 20;
-            pointer-events: none;
-        }
-        #envelope-overlay.is-opening .envelope-flap-wrap {
-            transform: rotateX(180deg);
-        }
+    .open-cta {
+      border: 1px solid var(--gold);
+      background: #fffdf9;
+      color: var(--maroon-dark);
+      padding: 12px 24px;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
 
-        .envelope-flap {
-            width: 100%;
-            height: 100%;
-            background-color: #591822;
-            background-image:
-                radial-gradient(ellipse at 50% 25%, rgba(140, 48, 62, 0.45) 0%, transparent 65%),
-                linear-gradient(175deg, #621B26 0%, #4B141C 62%, #3A0E15 100%),
-                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 4px);
-            clip-path: polygon(0 0, 100% 0, 100% 66%, 50% 100%, 0 66%);
-            filter: drop-shadow(0 16px 22px rgba(20, 4, 8, 0.45));
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding-top: clamp(2.8rem, 8vh, 4.8rem);
-            backface-visibility: hidden;
-        }
+    /* Main Invite */
+    #invite-content {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+      text-align: center;
+    }
 
-        /* Gold Metallic Script Text on Flap */
-        .gold-foil-script {
-            font-family: 'Great Vibes', 'Pinyon Script', cursive;
-            background: linear-gradient(135deg, #F3E2BA 0%, #D4B474 35%, #F8EAC8 52%, #B5904B 78%, #E6CFA0 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
-            line-height: 1.08;
-        }
-
-        /* Interactive 3D Wax Seal */
-        #wax-seal-btn {
-            position: absolute;
-            top: 46%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 30;
-            width: 146px;
-            height: 146px;
-            padding: 0;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            pointer-events: auto;
-            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-            filter: drop-shadow(0 12px 18px rgba(34, 7, 11, 0.52));
-        }
-        #wax-seal-btn:hover {
-            transform: translate(-50%, -50%) scale(1.045);
-        }
-        #wax-seal-btn:active {
-            transform: translate(-50%, -50%) scale(0.96);
-        }
-        #envelope-overlay.is-opening #wax-seal-btn {
-            opacity: 0;
-            transform: translate(-50%, -62%) scale(0.82);
-            pointer-events: none;
-        }
-
-        /* Double-bordered champagne-gold framed button */
-        .vintage-frame-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 12px 26px;
-            border: 1.5px solid #C9A86A;
-            background: rgba(250, 246, 240, 0.85);
-            color: #4B141C;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            cursor: pointer;
-            pointer-events: auto;
-            box-shadow: 0 4px 14px rgba(75, 20, 28, 0.08);
-            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-        }
-        .vintage-frame-btn::before {
-            content: '';
-            position: absolute;
-            inset: 3px;
-            border: 1px solid rgba(201, 168, 106, 0.65);
-            pointer-events: none;
-        }
-        .vintage-frame-btn:hover {
-            background: rgba(201, 168, 106, 0.16);
-            box-shadow: 0 6px 18px rgba(75, 20, 28, 0.14);
-        }
-        .vintage-frame-btn:active {
-            transform: scale(0.97);
-        }
-
-        /* Main Invitation Visibility */
-        #main-invitation {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.9s ease 0.4s;
-        }
-        #main-invitation.is-visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Scalloped / Double-bordered RSVP Card */
-        .rsvp-scallop-frame {
-            position: relative;
-            background-color: #FAF6F0;
-            border: 2px solid #591822;
-            border-radius: 26px;
-            box-shadow: 0 12px 30px rgba(54, 13, 20, 0.09);
-        }
-        .rsvp-scallop-frame::before {
-            content: '';
-            position: absolute;
-            inset: 7px;
-            border: 1px dashed rgba(201, 168, 106, 0.8);
-            border-radius: 20px;
-            pointer-events: none;
-        }
-
-        /* Scratch Card */
-        .scratch-container {
-            position: relative;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: none;
-        }
-        #scratch-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 16px;
-            cursor: pointer;
-            transition: opacity 0.8s ease;
-        }
-
-        /* Music Wave Animation */
-        .music-bar {
-            width: 2.5px;
-            background-color: #FAF6F0;
-            border-radius: 2px;
-            height: 5px;
-            transition: height 0.2s ease;
-        }
-        .playing .music-bar:nth-child(1) { animation: barBounce 0.9s ease-in-out infinite; }
-        .playing .music-bar:nth-child(2) { animation: barBounce 0.6s ease-in-out 0.15s infinite; }
-        .playing .music-bar:nth-child(3) { animation: barBounce 0.8s ease-in-out 0.3s infinite; }
-        .playing .music-bar:nth-child(4) { animation: barBounce 0.7s ease-in-out 0.1s infinite; }
-        @keyframes barBounce {
-            0%, 100% { height: 5px; }
-            50% { height: 15px; }
-        }
-
-        /* Petal / Confetti Canvas (strictly non-blocking) */
-        #petal-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 80;
-        }
-
-        .animate-float {
-            animation: gentleFloat 3.2s ease-in-out infinite;
-        }
-        @keyframes gentleFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(6px); }
-        }
-    </style>
+    .music-toggle {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 1000;
+      border: 1px solid var(--gold);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--maroon-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body class="envelope-closed flex justify-center min-h-screen">
+<body>
+  <!-- Optional real MP3 (recommended for iOS Safari): upload music.mp3 next to index.html -->
+  <audio id="bg-audio" preload="none" loop playsinline>
+    <!-- <source src="./music.mp3" type="audio/mpeg" /> -->
+  </audio>
 
-    <!-- Floating Petal & Celebration Canvas (pointer-events: none) -->
-    <canvas id="petal-canvas"></canvas>
+  <button id="music-btn" class="music-toggle" type="button" aria-label="Toggle music">Music: Off</button>
 
-    <!--
-      ============================================================
-      OPTIONAL: CUSTOM MP3 BACKGROUND MUSIC
-      To use your own song on GitHub Pages:
-      1. Upload your .mp3 file (e.g., "song.mp3") next to index.html.
-      2. Uncomment the <audio> element below.
-      3. Set USE_CUSTOM_MP3 = true in the <script> section.
-      ============================================================
-    -->
-    <!-- <audio id="bg-music-audio" src="song.mp3" loop preload="auto"></audio> -->
-
-    <!-- Floating Mute / Unmute Button (Top-Right Corner) -->
-    <button id="music-toggle-btn"
-            type="button"
-            aria-label="Toggle Background Music"
-            class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full bg-maroon/95 border border-gold/70 shadow-lg flex items-center justify-center gap-[2.5px] opacity-0 pointer-events-none transition-opacity duration-500 hover:bg-burgundy active:scale-90 cursor-pointer">
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-    </button>
-
-    <!-- ==========================================
-         1. VINTAGE ENVELOPE OPENING OVERLAY
-         ========================================== -->
-    <div id="envelope-overlay" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
-        <div class="envelope-card cotton-paper">
-
-            <!-- Delicate Champagne-Gold Botanical Line-Art (Left, Right & Bottom Edges) -->
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 420 820" fill="none" preserveAspectRatio="xMidYMid slice">
-                <!-- Left Fern & Stems -->
-                <g stroke="#B8A282" stroke-width="0.95" opacity="0.68" stroke-linecap="round">
-                    <path d="M-8 310 C18 292, 42 260, 56 220"/>
-                    <path d="M18 290 C10 278, 12 264, 22 260 M18 290 C28 282, 34 288, 30 296"/>
-                    <path d="M34 268 C25 256, 28 242, 38 238 M34 268 C45 262, 50 268, 46 276"/>
-                    <path d="M46 244 C38 232, 42 220, 50 218 M46 244 C56 240, 60 246, 56 254"/>
-                    <!-- Left Mid Botanical Fern -->
-                    <path d="M-10 470 C24 448, 52 415, 70 375"/>
-                    <path d="M10 456 C4 444, 6 432, 16 428 M10 456 C22 452, 28 458, 22 466"/>
-                    <path d="M28 438 C22 424, 25 412, 36 408 M28 438 C40 434, 46 440, 40 448"/>
-                    <path d="M44 418 C38 404, 42 394, 52 390 M44 418 C56 414, 62 420, 56 428"/>
-                    <path d="M58 398 C52 386, 56 376, 65 374"/>
-                    <!-- Left Lower Blossom & Leaves -->
-                    <path d="M-6 670 C22 645, 42 610, 52 570"/>
-                    <path d="M12 652 C2 634, 8 616, 22 618 C28 632, 22 646, 12 652Z" fill="#C9B79B" fill-opacity="0.22"/>
-                    <path d="M28 626 C42 622, 50 632, 42 644 C32 642, 26 634, 28 626Z" fill="#C9B79B" fill-opacity="0.22"/>
-                    <circle cx="52" cy="566" r="6"/>
-                    <circle cx="44" cy="558" r="4"/>
-                    <circle cx="60" cy="558" r="4"/>
-                    <circle cx="46" cy="574" r="3.5"/>
-                    <circle cx="58" cy="574" r="3.5"/>
-                    <!-- Bottom Left Corner Foliage -->
-                    <path d="M10 825 C18 785, 36 752, 68 725"/>
-                    <path d="M24 795 C8 780, 12 762, 28 762 C36 776, 32 790, 24 795Z" fill="#C9B79B" fill-opacity="0.25"/>
-                    <path d="M40 765 C58 760, 68 770, 60 784 C46 782, 38 774, 40 765Z" fill="#C9B79B" fill-opacity="0.25"/>
-                    <path d="M88 828 C94 798, 108 774, 132 758"/>
-                    <circle cx="136" cy="754" r="5"/>
-                    <circle cx="128" cy="748" r="3"/>
-                    <circle cx="144" cy="750" r="3"/>
-                </g>
-
-                <!-- Right Fern & Stems -->
-                <g stroke="#B8A282" stroke-width="0.95" opacity="0.68" stroke-linecap="round">
-                    <path d="M428 310 C402 292, 378 260, 364 220"/>
-                    <path d="M402 290 C410 278, 408 264, 398 260 M402 290 C392 282, 386 288, 390 296"/>
-                    <path d="M386 268 C395 256, 392 242, 382 238 M386 268 C375 262, 370 268, 374 276"/>
-                    <path d="M374 244 C382 232, 378 220, 370 218 M374 244 C364 240, 360 246, 364 254"/>
-                    <!-- Right Mid Botanical Fern -->
-                    <path d="M430 470 C396 448, 368 415, 350 375"/>
-                    <path d="M410 456 C416 444, 414 432, 404 428 M410 456 C398 452, 392 458, 398 466"/>
-                    <path d="M392 438 C398 424, 395 412, 384 408 M392 438 C380 434, 374 440, 380 448"/>
-                    <path d="M376 418 C382 404, 378 394, 368 390 M376 418 C364 414, 358 420, 364 428"/>
-                    <path d="M362 398 C368 386, 364 376, 355 374"/>
-                    <!-- Right Lower Blossom & Leaves -->
-                    <path d="M426 670 C398 645, 378 610, 368 570"/>
-                    <path d="M408 652 C418 634, 412 616, 398 618 C392 632, 398 646, 408 652Z" fill="#C9B79B" fill-opacity="0.22"/>
-                    <path d="M392 626 C378 622, 370 632, 378 644 C388 642, 394 634, 392 626Z" fill="#C9B79B" fill-opacity="0.22"/>
-                    <!-- Bottom Right Corner Foliage -->
-                    <path d="M410 825 C402 785, 384 752, 352 725"/>
-                    <path d="M396 795 C412 780, 408 762, 392 762 C384 776, 388 790, 396 795Z" fill="#C9B79B" fill-opacity="0.25"/>
-                    <path d="M380 765 C362 760, 352 770, 360 784 C374 782, 382 774, 380 765Z" fill="#C9B79B" fill-opacity="0.25"/>
-                    <circle cx="332" cy="762" r="8"/>
-                    <circle cx="322" cy="752" r="5"/>
-                    <circle cx="342" cy="752" r="5"/>
-                    <circle cx="322" cy="770" r="4.5"/>
-                    <circle cx="342" cy="770" r="4.5"/>
-                    <path d="M332 770 L320 825"/>
-                </g>
-            </svg>
-
-            <!-- Maroon Triangular Envelope Flap -->
-            <div class="envelope-flap-wrap">
-                <div class="envelope-flap">
-                    <span class="gold-foil-script text-[38px] sm:text-[42px] tracking-wide">The</span>
-                    <span class="gold-foil-script text-[62px] sm:text-[68px] -mt-2">Wedding</span>
-                    <span class="gold-foil-script text-[40px] sm:text-[44px] -mt-3">of</span>
-                </div>
-            </div>
-
-            <!--
-              ============================================================
-              HYPER-DETAILED 3D MAROON BOTANICAL WAX SEAL ("HM")
-              Want to use your exact saved image instead?
-              1. Save your cropped wax seal PNG as "wax-seal.png" next to index.html.
-              2. Uncomment the <img> below and remove/comment the <svg>.
-              ============================================================
-            -->
-            <button id="wax-seal-btn" type="button" aria-label="Tap Wax Seal to Open Invitation">
-                <!-- <img src="wax-seal.png" alt="HM Wax Seal" class="w-full h-full object-contain drop-shadow-xl" /> -->
-
-                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <!-- Organic Wax Surface Texture -->
-                        <filter id="waxTexture" x="-15%" y="-15%" width="130%" height="130%">
-                            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" result="noise" />
-                            <feDiffuseLighting in="noise" lighting-color="#fff4ea" surfaceScale="1.6" result="light">
-                                <feDistantLight azimuth="135" elevation="48" />
-                            </feDiffuseLighting>
-                            <feBlend in="SourceGraphic" in2="light" mode="multiply" result="textured" />
-                            <feComposite in="textured" in2="SourceGraphic" operator="in" />
-                        </filter>
-
-                        <!-- Raised Emboss Filter for Botanical Wreath & HM Monogram -->
-                        <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
-                            <feDropShadow dx="1.1" dy="1.6" stdDeviation="1.1" flood-color="#22060A" flood-opacity="0.88" />
-                            <feDropShadow dx="-0.9" dy="-1.1" stdDeviation="0.8" flood-color="#C96F78" flood-opacity="0.55" />
-                        </filter>
-
-                        <!-- Inner Stamp Well Shadow -->
-                        <filter id="innerWell" x="-15%" y="-15%" width="130%" height="130%">
-                            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1E0408" flood-opacity="0.7" />
-                        </filter>
-
-                        <!-- Deep Maroon Wax Radial Gradient -->
-                        <radialGradient id="waxBody" cx="34%" cy="28%" r="72%">
-                            <stop offset="0%" stop-color="#A64650" />
-                            <stop offset="32%" stop-color="#7F2933" />
-                            <stop offset="72%" stop-color="#5C1922" />
-                            <stop offset="100%" stop-color="#3B0D14" />
-                        </radialGradient>
-
-                        <!-- Recessed Center Gradient -->
-                        <radialGradient id="waxCenter" cx="58%" cy="62%" r="65%">
-                            <stop offset="0%" stop-color="#7B252E" />
-                            <stop offset="70%" stop-color="#581720" />
-                            <stop offset="100%" stop-color="#3A0C12" />
-                        </radialGradient>
-
-                        <!-- Glossy Specular Highlight -->
-                        <linearGradient id="gloss" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
-                            <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.06" />
-                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                        </linearGradient>
-
-                        <!-- Raised Rim Highlight -->
-                        <linearGradient id="rimGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-                            <stop offset="0%" stop-color="#C96A73" stop-opacity="0.75" />
-                            <stop offset="45%" stop-color="#691D27" stop-opacity="0.5" />
-                            <stop offset="100%" stop-color="#28070C" stop-opacity="0.85" />
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Organic Irregular Poured Wax Rim -->
-                    <path d="M98 12
-                             C124 10, 148 16, 165 36
-                             C180 54, 189 80, 187 108
-                             C185 136, 176 164, 152 178
-                             C128 191, 95 191, 69 183
-                             C41 174, 21 151, 16 121
-                             C11 91, 18 59, 36 37
-                             C52 18, 74 13, 98 12 Z"
-                          fill="url(#waxBody)" stroke="#380B11" stroke-width="1.2" filter="url(#waxTexture)" />
-
-                    <!-- Secondary Poured Lip Highlight -->
-                    <path d="M98 18
-                             C123 16, 144 22, 160 40
-                             C174 56, 181 80, 179 106
-                             C177 132, 169 156, 147 170
-                             C125 182, 95 182, 71 174
-                             C46 166, 28 145, 23 118
-                             C18 90, 25 61, 41 42
-                             C56 24, 76 19, 98 18 Z"
-                          fill="none" stroke="url(#rimGrad)" stroke-width="6.5" opacity="0.8" />
-
-                    <!-- Glossy Specular Arc on Top-Left Outer Rim -->
-                    <path d="M36 52 C48 31, 72 20, 100 20 C76 26, 54 38, 42 58 Z" fill="url(#gloss)" opacity="0.9" />
-                    <path d="M168 124 C162 148, 146 166, 124 174 C144 162, 158 144, 164 122 Z" fill="#F0B5BA" opacity="0.18" />
-
-                    <!-- Recessed Inner Stamp Well -->
-                    <ellipse cx="100" cy="100" rx="64" ry="70" fill="url(#waxCenter)" stroke="#32090F" stroke-width="2.2" filter="url(#innerWell)" />
-                    <ellipse cx="100" cy="100" rx="61.5" ry="67.5" fill="none" stroke="#9E424C" stroke-width="0.9" opacity="0.45" />
-
-                    <!-- Detailed Embossed Botanical Wreath -->
-                    <g fill="none" stroke="#8C323C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#emboss)">
-                        <!-- Left Botanical Branch -->
-                        <path d="M96 158 C64 150, 44 126, 46 95 C47 68, 66 46, 94 40" />
-                        <!-- Left Leaves & Buds -->
-                        <path d="M74 148 C64 142, 62 132, 70 128 C76 134, 76 142, 74 148Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M62 134 C50 130, 46 118, 54 114 C62 118, 64 126, 62 134Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M52 114 C42 106, 42 94, 52 92 C58 98, 56 108, 52 114Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M52 90 C44 80, 48 68, 58 70 C62 78, 58 86, 52 90Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M62 68 C58 56, 66 46, 74 52 C76 60, 70 66, 62 68Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M78 50 C78 40, 88 36, 92 44 C90 50, 84 52, 78 50Z" fill="#7D2832" stroke-width="1.3"/>
-                        <!-- Delicate inner buds (left) -->
-                        <path d="M66 122 C74 116, 78 110, 76 104" stroke-width="1.5"/>
-                        <circle cx="76" cy="102" r="2.6" fill="#8C323C" stroke-width="1"/>
-                        <path d="M60 88 C68 84, 72 78, 70 72" stroke-width="1.5"/>
-                        <circle cx="70" cy="70" r="2.4" fill="#8C323C" stroke-width="1"/>
-
-                        <!-- Right Botanical Branch -->
-                        <path d="M104 158 C136 150, 156 126, 154 95 C153 68, 134 46, 106 40" />
-                        <!-- Right Leaves & Buds -->
-                        <path d="M126 148 C136 142, 138 132, 130 128 C124 134, 124 142, 126 148Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M138 134 C150 130, 154 118, 146 114 C138 118, 136 126, 138 134Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M148 114 C158 106, 158 94, 148 92 C142 98, 144 108, 148 114Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M148 90 C156 80, 152 68, 142 70 C138 78, 142 86, 148 90Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M138 68 C142 56, 134 46, 126 52 C124 60, 130 66, 138 68Z" fill="#7D2832" stroke-width="1.3"/>
-                        <path d="M122 50 C122 40, 112 36, 108 44 C110 50, 116 52, 122 50Z" fill="#7D2832" stroke-width="1.3"/>
-                        <!-- Delicate inner buds (right) -->
-                        <path d="M134 122 C126 116, 122 110, 124 104" stroke-width="1.5"/>
-                        <circle cx="124" cy="102" r="2.6" fill="#8C323C" stroke-width="1"/>
-                        <path d="M140 88 C132 84, 128 78, 130 72" stroke-width="1.5"/>
-                        <circle cx="130" cy="70" r="2.4" fill="#8C323C" stroke-width="1"/>
-                    </g>
-
-                    <!-- Embossed "HM" Interlocking Monogram -->
-                    <g filter="url(#emboss)" fill="#8C323C" stroke="#B85C65" stroke-width="0.45">
-                        <text x="84" y="108" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="600" text-anchor="middle">H</text>
-                        <text x="115" y="122" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="600" text-anchor="middle">M</text>
-                    </g>
-                </svg>
-            </button>
-
-            <!-- Lower Envelope Typography & Open Button -->
-            <div class="absolute bottom-0 left-0 right-0 h-[47%] flex flex-col items-center justify-center px-6 pt-14 pb-8 text-center z-20 pointer-events-none">
-                <h1 class="font-serif text-[23px] sm:text-[26px] tracking-[0.14em] text-wine font-medium uppercase">
-                    MARI GRACE &amp; HARVEY
-                </h1>
-
-                <!-- Small Botanical Divider -->
-                <svg class="w-28 h-5 my-2.5 text-goldDark/80" viewBox="0 0 120 20" fill="none">
-                    <path d="M10 10 H52 M68 10 H110" stroke="currentColor" stroke-width="0.9"/>
-                    <path d="M60 10 C56 4, 48 5, 52 10 C48 15, 56 16, 60 10 Z" fill="currentColor" opacity="0.65"/>
-                    <path d="M60 10 C64 4, 72 5, 68 10 C72 15, 64 16, 60 10 Z" fill="currentColor" opacity="0.65"/>
-                    <circle cx="60" cy="10" r="1.8" fill="#591822"/>
-                </svg>
-
-                <p class="font-serif text-[16px] sm:text-[17px] text-wine/90 leading-snug">
-                    Flor&rsquo;s Garden, Philippines
-                </p>
-                <p class="font-serif text-[15px] sm:text-[16px] text-wine/85 mt-0.5 mb-7">
-                    March 18, 2028
-                </p>
-
-                <!-- Framed Champagne-Gold Open Button -->
-                <button id="open-invite-btn" type="button" class="vintage-frame-btn">
-                    <span class="text-gold text-[10px]">◆</span>
-                    <span>Tap Wax Seal to Open Invitation</span>
-                    <span class="text-gold text-[10px]">◆</span>
-                </button>
-
-                <p class="mt-4 font-serif text-[13px] tracking-wide text-wine/75 flex items-center gap-1.5">
-                    <span>♫</span>
-                    <span>Tap to Open with Music</span>
-                </p>
-            </div>
+  <div id="envelope-overlay" role="button" tabindex="0" aria-label="Open wedding invitation">
+    <div class="flap-wrap">
+      <div class="flap">
+        <div>
+          <div style="font-style:italic;font-size:20px;">The Wedding of</div>
+          <div style="font-size:13px;letter-spacing:0.14em;margin-top:6px;">MARI GRACE &amp; HARVEY</div>
         </div>
+      </div>
     </div>
 
-    <!-- ==========================================
-         2. MAIN INVITATION PAGE
-         ========================================== -->
-    <main id="main-invitation" class="cotton-paper invite-shell w-full max-w-[480px] min-h-screen relative overflow-hidden">
+    <button id="seal-btn" class="seal-btn" type="button" aria-label="Tap wax seal to open">HM</button>
 
-        <!-- Hero Section -->
-        <section id="hero" class="relative pt-16 pb-14 px-7 text-center min-h-[88vh] flex flex-col justify-between items-center">
-            <!-- Top Subtle Maroon Accent Band -->
-            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-wine via-maroon to-wine"></div>
+    <div style="text-align:center;">
+      <div style="font-size:20px;letter-spacing:0.08em;">MARI GRACE &amp; HARVEY</div>
+      <div style="font-size:14px;opacity:0.8;margin:6px 0 16px;">Flor’s Garden, Philippines · March 18, 2028</div>
+      <button id="open-btn" class="open-cta" type="button">Tap to Open Invitation</button>
+    </div>
+  </div>
 
-            <!-- Top Monogram Crest -->
-            <div class="relative z-10 flex flex-col items-center">
-                <div class="w-12 h-12 rounded-full border border-gold/70 flex items-center justify-center mb-3 bg-ivory/80 shadow-sm">
-                    <span class="font-serif text-lg font-semibold text-maroon tracking-tight">HM</span>
-                </div>
-                <p class="text-[11px] uppercase tracking-[0.35em] text-maroon/80 font-serif">The Wedding of</p>
-            </div>
+  <main id="invite-content">
+    <p style="letter-spacing:0.18em;font-size:12px;color:var(--maroon);">GARDEN CELEBRATION</p>
+    <h1 style="font-weight:normal;font-size:36px;margin:8px 0;">Mari Grace &amp; Harvey</h1>
+    <p>Saturday, March 18, 2028</p>
+    <p><strong>Flor’s Garden</strong>, Philippines</p>
+    <p>Reception &amp; Catering by <strong>Madriaga’s</strong></p>
+    <hr style="border:none;border-top:1px solid rgba(198,164,108,0.45);margin:28px 0;" />
+    <div id="countdown" style="font-size:18px;"></div>
+  </main>
 
-            <!-- Names & Editorial Copy -->
-            <div class="relative z-10 my-6">
-                <h1 class="font-script text-[62px] leading-[0.95] text-maroon drop-shadow-sm">
-                    Mari Grace
-                </h1>
-                <div class="flex items-center justify-center gap-3 my-2">
-                    <span class="w-10 h-[1px] bg-gold"></span>
-                    <span class="font-serif italic text-2xl text-gold">&amp;</span>
-                    <span class="w-10 h-[1px] bg-gold"></span>
-                </div>
-                <h1 class="font-script text-[60px] leading-[0.95] text-maroon drop-shadow-sm">
-                    Harvey
-                </h1>
+  <script>
+    (function () {
+      const overlay = document.getElementById("envelope-overlay");
+      const sealBtn = document.getElementById("seal-btn");
+      const openBtn = document.getElementById("open-btn");
+      const musicBtn = document.getElementById("music-btn");
+      const audioEl = document.getElementById("bg-audio");
 
-                <p class="mt-8 text-sm leading-relaxed text-wine/85 max-w-[300px] mx-auto font-body italic">
-                    Together with their families, Mari Grace &amp; Harvey invite you to celebrate their garden wedding.
-                </p>
+      let opened = false;
+      let musicPlaying = false;
+      let audioCtx = null;
+      let chimeTimer = null;
 
-                <div class="mt-7 py-3 border-y border-gold/55 inline-block px-5">
-                    <p class="text-[11px] uppercase tracking-[0.22em] text-maroon font-serif font-semibold">
-                        Saturday, the Eighteenth of March
-                    </p>
-                    <p class="text-[11px] uppercase tracking-[0.28em] text-sage font-serif mt-0.5">
-                        Two Thousand and Twenty-Eight
-                    </p>
-                </div>
-            </div>
+      function startFallbackChime() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
 
-            <!-- Scroll Cue -->
-            <div class="relative z-10 flex flex-col items-center gap-1 text-maroon/65 animate-float">
-                <span class="text-[10px] uppercase tracking-[0.3em] font-serif">Scroll to Explore</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-        </section>
+        const notes = [261.63, 329.63, 392.0, 523.25];
+        let step = 0;
 
-        <!-- Ornamental Divider -->
-        <div class="flex items-center justify-center gap-3 px-10 opacity-75">
-            <span class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-gold"></span>
-            <svg class="w-5 h-5 text-maroon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" opacity="0.75"/>
-            </svg>
-            <span class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-gold"></span>
-        </div>
+        function playNote() {
+          if (!musicPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.03, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.45);
+          step += 1;
+        }
 
-        <!-- 3. Interactive "Scratch to Reveal the Date" -->
-        <section id="reveal-date" class="py-16 px-7 text-center reveal">
-            <p class="text-[10px] uppercase tracking-[0.35em] text-sage font-serif mb-2">Save Our Date</p>
-            <h2 class="font-display italic text-3xl text-maroon">Reveal the Date</h2>
-            <p class="text-xs text-wine/75 mt-2 mb-7 font-body">
-                Scratch the champagne gold foil below to discover when we say &ldquo;I do.&rdquo;
-            </p>
+        playNote();
+        clearInterval(chimeTimer);
+        chimeTimer = setInterval(playNote, 1500);
+        return true;
+      }
 
-            <div class="scratch-container max-w-[340px] mx-auto h-32 rounded-2xl border border-gold/65 bg-ivory shadow-inner flex flex-col items-center justify-center overflow-hidden">
-                <div class="flex items-center justify-center gap-4 px-4">
-                    <div class="text-center">
-                        <span class="block font-display text-3xl text-maroon font-medium">18</span>
-                        <span class="text-[9px] uppercase tracking-[0.25em] text-sage">Day</span>
-                    </div>
-                    <span class="w-[1px] h-10 bg-gold/60"></span>
-                    <div class="text-center">
-                        <span class="block font-display text-2xl text-maroon font-medium uppercase">March</span>
-                        <span class="text-[9px] uppercase tracking-[0.25em] text-sage">Month</span>
-                    </div>
-                    <span class="w-[1px] h-10 bg-gold/60"></span>
-                    <div class="text-center">
-                        <span class="block font-display text-3xl text-maroon font-medium">2028</span>
-                        <span class="text-[9px] uppercase tracking-[0.25em] text-sage">Year</span>
-                    </div>
-                </div>
-                <canvas id="scratch-canvas"></canvas>
-            </div>
-
-            <p id="scratch-status" class="mt-4 text-[11px] uppercase tracking-[0.22em] text-goldDark font-serif min-h-[18px]">
-                Use your finger or cursor to scratch
-            </p>
-        </section>
-
-        <!-- 4. Live Ticking Countdown -->
-        <section id="countdown" class="py-12 px-7 text-center bg-maroon text-ivory relative overflow-hidden reveal">
-            <svg class="absolute -right-8 -top-8 w-36 h-36 text-goldLight/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="1"/>
-                <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3"/>
-            </svg>
-
-            <p class="text-[10px] uppercase tracking-[0.35em] text-goldLight/90 font-serif">Counting Down To Forever</p>
-            <h2 class="font-display italic text-2xl text-ivory mt-1 mb-7">Until Our Garden Vows</h2>
-
-            <div class="grid grid-cols-4 gap-2.5 max-w-[360px] mx-auto">
-                <div class="bg-wine/70 border border-gold/45 rounded-xl py-3.5 px-1">
-                    <span id="cd-days" class="block font-display text-2xl text-goldLight font-medium">000</span>
-                    <span class="text-[9px] uppercase tracking-[0.2em] text-ivory/75 mt-1 block">Days</span>
-                </div>
-                <div class="bg-wine/70 border border-gold/45 rounded-xl py-3.5 px-1">
-                    <span id="cd-hours" class="block font-display text-2xl text-goldLight font-medium">00</span>
-                    <span class="text-[9px] uppercase tracking-[0.2em] text-ivory/75 mt-1 block">Hours</span>
-                </div>
-                <div class="bg-wine/70 border border-gold/45 rounded-xl py-3.5 px-1">
-                    <span id="cd-minutes" class="block font-display text-2xl text-goldLight font-medium">00</span>
-                    <span class="text-[9px] uppercase tracking-[0.2em] text-ivory/75 mt-1 block">Mins</span>
-                </div>
-                <div class="bg-wine/70 border border-gold/45 rounded-xl py-3.5 px-1">
-                    <span id="cd-seconds" class="block font-display text-2xl text-goldLight font-medium">00</span>
-                    <span class="text-[9px] uppercase tracking-[0.2em] text-ivory/75 mt-1 block">Secs</span>
-                </div>
-            </div>
-            <p class="text-[10px] text-ivory/65 mt-5 tracking-wider font-serif">March 18, 2028 • 4:00 PM (Philippine Time)</p>
-        </section>
-
-        <!-- 5. Venue & Schedule -->
-        <section id="venue" class="py-16 px-7 text-center reveal">
-            <p class="text-[10px] uppercase tracking-[0.35em] text-sage font-serif mb-2">The Celebration</p>
-            <h2 class="font-display italic text-3xl text-maroon mb-4">Flor&rsquo;s Garden</h2>
-
-            <div class="my-6 flex justify-center">
-                <svg class="w-56 h-32 text-maroon/80" viewBox="0 0 220 120" fill="none">
-                    <path d="M25 100 H195" stroke="#C9A86A" stroke-width="1"/>
-                    <path d="M45 100 V58 C45 30, 175 30, 175 58 V100" stroke="#6E7F68" stroke-width="1" stroke-dasharray="3 3"/>
-                    <path d="M55 52 L110 22 L165 52 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-                    <path d="M62 52 H158" stroke="currentColor" stroke-width="1.2"/>
-                    <circle cx="110" cy="18" r="2.5" fill="#C9A86A"/>
-                    <line x1="72" y1="52" x2="72" y2="100" stroke="currentColor" stroke-width="1.2"/>
-                    <line x1="94" y1="52" x2="94" y2="100" stroke="currentColor" stroke-width="1.2"/>
-                    <line x1="126" y1="52" x2="126" y2="100" stroke="currentColor" stroke-width="1.2"/>
-                    <line x1="148" y1="52" x2="148" y2="100" stroke="currentColor" stroke-width="1.2"/>
-                    <path d="M94 74 C94 60, 126 60, 126 74" stroke="currentColor" stroke-width="1.1"/>
-                    <path d="M35 100 C28 84, 38 72, 48 80 C52 72, 62 76, 58 100" stroke="#6E7F68" stroke-width="1.2" fill="#E8ECE6" fill-opacity="0.5"/>
-                    <path d="M162 100 C158 76, 168 72, 172 80 C182 72, 192 84, 185 100" stroke="#6E7F68" stroke-width="1.2" fill="#E8ECE6" fill-opacity="0.5"/>
-                </svg>
-            </div>
-
-            <p class="font-serif text-lg text-wine font-medium">Antipolo, Philippines</p>
-            <p class="text-xs text-wine/75 mt-1 font-body">
-                Reception &amp; dinner lovingly celebrated at <span class="font-medium text-maroon">Madriaga&rsquo;s</span>
-            </p>
-
-            <a href="https://www.google.com/maps/search/?api=1&query=Flor's+Garden+Antipolo+Philippines"
-               target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-maroon text-ivory text-xs uppercase tracking-[0.22em] font-serif shadow-md hover:bg-burgundy active:scale-95 transition">
-                <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"/>
-                    <circle cx="12" cy="10" r="2.5"/>
-                </svg>
-                Open in Google Maps
-            </a>
-
-            <!-- Timeline -->
-            <div class="mt-12 text-left max-w-[340px] mx-auto border-l border-gold/60 pl-6 space-y-7 relative">
-                <div class="relative">
-                    <span class="absolute -left-[30.5px] top-1 w-3 h-3 rounded-full bg-maroon border-2 border-ivory"></span>
-                    <p class="text-[10px] uppercase tracking-[0.25em] text-goldDark font-serif font-semibold">4:00 PM</p>
-                    <h3 class="font-display text-lg text-maroon leading-snug">Garden Ceremony</h3>
-                    <p class="text-xs text-wine/70 font-body mt-0.5">Exchange of vows at Flor&rsquo;s Garden, Philippines.</p>
-                </div>
-                <div class="relative">
-                    <span class="absolute -left-[30.5px] top-1 w-3 h-3 rounded-full bg-sage border-2 border-ivory"></span>
-                    <p class="text-[10px] uppercase tracking-[0.25em] text-goldDark font-serif font-semibold">5:15 PM</p>
-                    <h3 class="font-display text-lg text-maroon leading-snug">Cocktails &amp; Golden Hour</h3>
-                    <p class="text-xs text-wine/70 font-body mt-0.5">Light refreshments, acoustic melodies, and portraits.</p>
-                </div>
-                <div class="relative">
-                    <span class="absolute -left-[30.5px] top-1 w-3 h-3 rounded-full bg-maroon border-2 border-ivory"></span>
-                    <p class="text-[10px] uppercase tracking-[0.25em] text-goldDark font-serif font-semibold">6:30 PM</p>
-                    <h3 class="font-display text-lg text-maroon leading-snug">Reception &amp; Dinner</h3>
-                    <p class="text-xs text-wine/70 font-body mt-0.5">A romantic evening feast at Madriaga&rsquo;s.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ornamental Divider -->
-        <div class="flex items-center justify-center gap-3 px-10 opacity-75">
-            <span class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-gold"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-maroon"></span>
-            <span class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-gold"></span>
-        </div>
-
-        <!-- 6. Dress Code & Interactive Color Swatches -->
-        <section id="dress-code" class="py-16 px-7 text-center reveal">
-            <p class="text-[10px] uppercase tracking-[0.35em] text-sage font-serif mb-2">Attire Guide</p>
-            <h2 class="font-display italic text-3xl text-maroon">Dress Code</h2>
-            <p class="text-xs text-wine/80 mt-3 max-w-[300px] mx-auto font-body leading-relaxed">
-                <strong class="text-maroon">Formal Garden Attire</strong><br />
-                We&rsquo;d love to see you in our romantic maroon &amp; garden palette. Tap a swatch to view its name.
-            </p>
-
-            <div class="flex items-center justify-center gap-3 mt-7">
-                <button type="button" data-color="Deep Maroon" class="swatch-btn w-12 h-12 rounded-full bg-maroon border-2 border-ivory shadow-md ring-2 ring-transparent hover:ring-gold focus:outline-none transition transform active:scale-90 cursor-pointer" aria-label="Deep Maroon"></button>
-                <button type="button" data-color="Burgundy" class="swatch-btn w-12 h-12 rounded-full bg-burgundy border-2 border-ivory shadow-md ring-2 ring-transparent hover:ring-gold focus:outline-none transition transform active:scale-90 cursor-pointer" aria-label="Burgundy"></button>
-                <button type="button" data-color="Champagne Gold" class="swatch-btn w-12 h-12 rounded-full bg-gold border-2 border-ivory shadow-md ring-2 ring-transparent hover:ring-gold focus:outline-none transition transform active:scale-90 cursor-pointer" aria-label="Champagne Gold"></button>
-                <button type="button" data-color="Sage" class="swatch-btn w-12 h-12 rounded-full bg-sage border-2 border-ivory shadow-md ring-2 ring-transparent hover:ring-gold focus:outline-none transition transform active:scale-90 cursor-pointer" aria-label="Sage"></button>
-                <button type="button" data-color="Warm Ivory" class="swatch-btn w-12 h-12 rounded-full bg-[#EFE7DA] border-2 border-gold/50 shadow-md ring-2 ring-transparent hover:ring-gold focus:outline-none transition transform active:scale-90 cursor-pointer" aria-label="Warm Ivory"></button>
-            </div>
-            <p id="swatch-label" class="mt-4 text-xs uppercase tracking-[0.22em] text-maroon font-serif min-h-[20px]">
-                Deep Maroon • Burgundy • Champagne Gold
-            </p>
-        </section>
-
-        <!-- 7. Scalloped RSVP Card -->
-        <section id="rsvp" class="py-10 px-6 pb-20 reveal">
-            <div class="rsvp-scallop-frame px-6 pt-12 pb-9 text-center">
-                <!-- Maroon Ribbon Bow SVG -->
-                <svg class="w-20 h-12 mx-auto -mt-16 mb-2 drop-shadow-sm" viewBox="0 0 100 60" fill="none">
-                    <path d="M50 28 C30 8, 12 18, 16 32 C20 42, 38 36, 50 28Z" fill="#591822" stroke="#360D14" stroke-width="1"/>
-                    <path d="M50 28 C70 8, 88 18, 84 32 C80 42, 62 36, 50 28Z" fill="#591822" stroke="#360D14" stroke-width="1"/>
-                    <path d="M46 30 L32 54 L42 50 L49 32Z" fill="#360D14"/>
-                    <path d="M54 30 L68 54 L58 50 L51 32Z" fill="#360D14"/>
-                    <circle cx="50" cy="28" r="6" fill="#6B1D2A" stroke="#C9A86A" stroke-width="1.2"/>
-                </svg>
-
-                <p class="text-[10px] uppercase tracking-[0.35em] text-sage font-serif">Kindly Respond</p>
-                <h2 class="font-display italic text-3xl text-maroon mt-1">R.S.V.P.</h2>
-                <p class="text-xs text-wine/75 mt-1 mb-6 font-body">
-                    Please let us know if you can join us by January 18, 2028.
-                </p>
-
-                <form id="rsvp-form" class="space-y-4 text-left">
-                    <div>
-                        <label for="guest-name" class="block text-[10px] uppercase tracking-[0.22em] text-maroon font-serif mb-1">Full Name *</label>
-                        <input id="guest-name" type="text" required placeholder="e.g., Juan Dela Cruz"
-                               class="w-full px-3.5 py-2.5 rounded-lg bg-white/85 border border-gold/55 text-sm text-wine placeholder:text-wine/35 focus:outline-none focus:border-maroon" />
-                    </div>
-
-                    <div>
-                        <label for="guest-contact" class="block text-[10px] uppercase tracking-[0.22em] text-maroon font-serif mb-1">Email or Mobile Number *</label>
-                        <input id="guest-contact" type="text" required placeholder="you@example.com or 09XX..."
-                               class="w-full px-3.5 py-2.5 rounded-lg bg-white/85 border border-gold/55 text-sm text-wine placeholder:text-wine/35 focus:outline-none focus:border-maroon" />
-                    </div>
-
-                    <div>
-                        <span class="block text-[10px] uppercase tracking-[0.22em] text-maroon font-serif mb-1.5">Will you attend? *</span>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="attendance" value="Joyfully Accepts" class="peer sr-only" checked />
-                                <div class="text-center py-2.5 px-2 rounded-lg border border-gold/55 text-xs font-serif text-wine/80 peer-checked:bg-maroon peer-checked:text-ivory peer-checked:border-maroon transition">
-                                    Joyfully Accepts
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="attendance" value="Regretfully Declines" class="peer sr-only" />
-                                <div class="text-center py-2.5 px-2 rounded-lg border border-gold/55 text-xs font-serif text-wine/80 peer-checked:bg-wine peer-checked:text-ivory peer-checked:border-wine transition">
-                                    Regretfully Declines
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="guest-count" class="block text-[10px] uppercase tracking-[0.22em] text-maroon font-serif mb-1">Number of Guests</label>
-                        <select id="guest-count"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-white/85 border border-gold/55 text-sm text-wine focus:outline-none focus:border-maroon">
-                            <option value="1">1 Guest</option>
-                            <option value="2">2 Guests</option>
-                            <option value="3">3 Guests</option>
-                            <option value="4">4 Guests</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="guest-message" class="block text-[10px] uppercase tracking-[0.22em] text-maroon font-serif mb-1">Message for the Couple</label>
-                        <textarea id="guest-message" rows="2" placeholder="Leave a wish or song request..."
-                                  class="w-full px-3.5 py-2.5 rounded-lg bg-white/85 border border-gold/55 text-sm text-wine placeholder:text-wine/35 focus:outline-none focus:border-maroon resize-none"></textarea>
-                    </div>
-
-                    <button type="submit"
-                            class="w-full mt-2 py-3.5 rounded-full bg-maroon text-ivory text-xs uppercase tracking-[0.25em] font-serif shadow-md hover:bg-burgundy active:scale-[0.98] transition cursor-pointer">
-                        Send RSVP
-                    </button>
-                </form>
-
-                <!-- Instant Confirmation -->
-                <div id="rsvp-confirmation" class="hidden py-6 space-y-3">
-                    <div class="w-12 h-12 rounded-full bg-sageLight text-sage mx-auto flex items-center justify-center">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display italic text-2xl text-maroon">Thank You!</h3>
-                    <p id="rsvp-confirm-text" class="text-xs text-wine/85 font-body leading-relaxed"></p>
-                    <button type="button" id="rsvp-reset-btn" class="text-[10px] uppercase tracking-[0.25em] text-goldDark underline mt-2 cursor-pointer">
-                        Update Response
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-10 px-6 text-center bg-wine text-ivory/80 border-t border-gold/30">
-            <p class="font-script text-3xl text-goldLight">Mari Grace &amp; Harvey</p>
-            <p class="text-[10px] uppercase tracking-[0.3em] mt-2 font-serif">March 18, 2028 • Flor&rsquo;s Garden, Philippines</p>
-            <p class="text-[10px] text-ivory/45 mt-3 font-body">Made with love for our cherished guests</p>
-        </footer>
-    </main>
-
-    <script>
-        (function () {
-            /* ==========================================================
-               1. BACKGROUND MUSIC ENGINE (Safe try/catch wrapper)
-               Set USE_CUSTOM_MP3 = true if you uncomment <audio> above.
-               ========================================================== */
-            var USE_CUSTOM_MP3 = false;
-            var isPlayingMusic = false;
-            var audioCtx = null;
-            var chordInterval = null;
-            var chordIndex = 0;
-
-            var romanticChords = [
-                [174.61, 220.00, 261.63, 329.63, 440.00], // Fmaj7
-                [164.81, 196.00, 246.94, 293.66, 392.00], // Em7
-                [146.83, 174.61, 220.00, 261.63, 349.23], // Dm7
-                [130.81, 164.81, 196.00, 246.94, 329.63]  // Cmaj7
-            ];
-
-            function playRomanticChord(notes) {
-                try {
-                    if (!audioCtx || audioCtx.state === 'suspended') return;
-                    var now = audioCtx.currentTime;
-                    notes.forEach(function (freq, i) {
-                        var osc = audioCtx.createOscillator();
-                        var gain = audioCtx.createGain();
-                        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-                        osc.frequency.setValueAtTime(freq, now + i * 0.16);
-
-                        gain.gain.setValueAtTime(0.0001, now + i * 0.16);
-                        gain.gain.exponentialRampToValueAtTime(0.038, now + i * 0.16 + 0.16);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 3.2);
-
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start(now + i * 0.16);
-                        osc.stop(now + i * 0.16 + 3.3);
-                    });
-                } catch (e) {}
+      function enableMusic() {
+        try {
+          if (audioEl && audioEl.querySelector("source")) {
+            const p = audioEl.play();
+            if (p && typeof p.then === "function") {
+              p.then(function () {
+                musicPlaying = true;
+                musicBtn.textContent = "Music: On";
+              }).catch(function () {
+                musicPlaying = startFallbackChime();
+                musicBtn.textContent = musicPlaying ? "Music: On" : "Music: Off";
+              });
+              return;
             }
+          }
+          musicPlaying = startFallbackChime();
+          musicBtn.textContent = musicPlaying ? "Music: On" : "Music: Off";
+        } catch (err) {
+          musicPlaying = false;
+          musicBtn.textContent = "Music: Off";
+        }
+      }
 
-            function startMusic() {
-                try {
-                    var musicBtn = document.getElementById('music-toggle-btn');
-                    if (USE_CUSTOM_MP3) {
-                        var audioEl = document.getElementById('bg-music-audio');
-                        if (audioEl && typeof audioEl.play === 'function') {
-                            audioEl.play().catch(function () {});
-                        }
-                    } else {
-                        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                        if (AudioContextClass) {
-                            if (!audioCtx) audioCtx = new AudioContextClass();
-                            if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
-                            playRomanticChord(romanticChords[chordIndex]);
-                            chordIndex = (chordIndex + 1) % romanticChords.length;
-                            if (!chordInterval) {
-                                chordInterval = setInterval(function () {
-                                    if (isPlayingMusic) {
-                                        playRomanticChord(romanticChords[chordIndex]);
-                                        chordIndex = (chordIndex + 1) % romanticChords.length;
-                                    }
-                                }, 3400);
-                            }
-                        }
-                    }
-                    isPlayingMusic = true;
-                    if (musicBtn) musicBtn.classList.add('playing');
-                } catch (e) {}
-            }
+      function stopMusic() {
+        musicPlaying = false;
+        clearInterval(chimeTimer);
+        try { audioEl.pause(); } catch (err) {}
+        musicBtn.textContent = "Music: Off";
+      }
 
-            function stopMusic() {
-                try {
-                    var musicBtn = document.getElementById('music-toggle-btn');
-                    if (USE_CUSTOM_MP3) {
-                        var audioEl = document.getElementById('bg-music-audio');
-                        if (audioEl) audioEl.pause();
-                    } else if (audioCtx && audioCtx.state === 'running') {
-                        audioCtx.suspend().catch(function () {});
-                    }
-                    isPlayingMusic = false;
-                    if (musicBtn) musicBtn.classList.remove('playing');
-                } catch (e) {}
-            }
+      function openInvite() {
+        if (opened) return;
+        opened = true;
 
-            var musicToggleBtn = document.getElementById('music-toggle-btn');
-            if (musicToggleBtn) {
-                musicToggleBtn.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    if (isPlayingMusic) stopMusic();
-                    else startMusic();
-                });
-            }
+        enableMusic();
+        overlay.classList.add("is-opening");
 
-            /* ==========================================================
-               2. BULLETPROOF ENVELOPE OPENING
-               ========================================================== */
-            var envelopeOverlay = document.getElementById('envelope-overlay');
-            var waxSealBtn = document.getElementById('wax-seal-btn');
-            var openInviteBtn = document.getElementById('open-invite-btn');
-            var mainInvitation = document.getElementById('main-invitation');
-            var hasOpened = false;
+        setTimeout(function () {
+          overlay.classList.add("is-done");
+        }, 420);
 
-            function openEnvelope(e) {
-                if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
-                if (hasOpened) return;
-                hasOpened = true;
+        // Hard fallback so Safari can never stay stuck on the cover
+        setTimeout(function () {
+          overlay.style.display = "none";
+        }, 1250);
+      }
 
-                // 1) Immediately trigger visual opening transition
-                envelopeOverlay.classList.add('is-opening');
-                mainInvitation.classList.add('is-visible');
-                document.body.classList.remove('envelope-closed');
+      overlay.addEventListener("click", openInvite);
+      sealBtn.addEventListener("click", function (e) { e.stopPropagation(); openInvite(); });
+      openBtn.addEventListener("click", function (e) { e.stopPropagation(); openInvite(); });
 
-                if (musicToggleBtn) {
-                    musicToggleBtn.classList.remove('opacity-0', 'pointer-events-none');
-                }
+      musicBtn.addEventListener("click", function () {
+        if (musicPlaying) stopMusic();
+        else enableMusic();
+      });
 
-                // 2) Spawn celebratory petal burst
-                try {
-                    spawnBurst(window.innerWidth / 2, window.innerHeight * 0.46, 36);
-                } catch (err) {}
-
-                // 3) Start background music safely
-                try {
-                    startMusic();
-                } catch (err) {}
-
-                // 4) Remove overlay from flow after transition finishes
-                setTimeout(function () {
-                    envelopeOverlay.style.display = 'none';
-                    initScratchCanvas();
-                }, 1750);
-            }
-
-            if (waxSealBtn) waxSealBtn.addEventListener('click', openEnvelope);
-            if (openInviteBtn) openInviteBtn.addEventListener('click', openEnvelope);
-            if (envelopeOverlay) envelopeOverlay.addEventListener('click', openEnvelope);
-
-            /* ==========================================================
-               3. DRIFTING PETALS & BURST CANVAS
-               ========================================================== */
-            var petalCanvas = document.getElementById('petal-canvas');
-            var pCtx = petalCanvas.getContext('2d');
-            var petals = [];
-            var petalColors = ['#591822', '#8B2E3A', '#D9A7A0', '#C9A86A', '#E6CFA0'];
-
-            function resizePetalCanvas() {
-                petalCanvas.width = window.innerWidth;
-                petalCanvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resizePetalCanvas);
-            resizePetalCanvas();
-
-            function createPetal(x, y, isBurst) {
-                return {
-                    x: x !== undefined ? x : Math.random() * petalCanvas.width,
-                    y: y !== undefined ? y : -15,
-                    size: isBurst ? Math.random() * 6 + 4 : Math.random() * 4.5 + 3,
-                    color: petalColors[Math.floor(Math.random() * petalColors.length)],
-                    vx: isBurst ? (Math.random() - 0.5) * 9.5 : (Math.random() - 0.5) * 0.7,
-                    vy: isBurst ? (Math.random() - 0.85) * 9.5 : Math.random() * 0.8 + 0.35,
-                    rot: Math.random() * Math.PI * 2,
-                    vRot: (Math.random() - 0.5) * 0.06,
-                    opacity: isBurst ? 1 : Math.random() * 0.4 + 0.2,
-                    isBurst: !!isBurst
-                };
-            }
-
-            for (var i = 0; i < 14; i++) {
-                petals.push(createPetal(Math.random() * petalCanvas.width, Math.random() * petalCanvas.height, false));
-            }
-
-            function spawnBurst(x, y, count) {
-                for (var j = 0; j < count; j++) {
-                    petals.push(createPetal(x, y, true));
-                }
-            }
-
-            function animatePetals() {
-                pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
-                for (var k = petals.length - 1; k >= 0; k--) {
-                    var p = petals[k];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.rot += p.vRot;
-
-                    if (p.isBurst) {
-                        p.vy += 0.14;
-                        p.vx *= 0.985;
-                        p.opacity -= 0.011;
-                        if (p.opacity <= 0) {
-                            petals.splice(k, 1);
-                            continue;
-                        }
-                    } else if (p.y > petalCanvas.height + 20) {
-                        p.y = -15;
-                        p.x = Math.random() * petalCanvas.width;
-                    }
-
-                    pCtx.save();
-                    pCtx.translate(p.x, p.y);
-                    pCtx.rotate(p.rot);
-                    pCtx.globalAlpha = Math.max(0, p.opacity);
-                    pCtx.fillStyle = p.color;
-                    pCtx.beginPath();
-                    pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-                    pCtx.fill();
-                    pCtx.restore();
-                }
-                requestAnimationFrame(animatePetals);
-            }
-            window.addEventListener('load', function () {
-                animatePetals();
-                initScratchCanvas();
-            });
-
-            /* ==========================================================
-               4. INTERACTIVE "SCRATCH TO REVEAL" DATE CARD
-               ========================================================== */
-            var scratchCanvas = document.getElementById('scratch-canvas');
-            var sCtx = scratchCanvas.getContext('2d');
-            var scratchStatus = document.getElementById('scratch-status');
-            var isScratching = false;
-            var isRevealed = false;
-
-            function initScratchCanvas() {
-                if (isRevealed || !scratchCanvas || !scratchCanvas.parentElement) return;
-                var rect = scratchCanvas.parentElement.getBoundingClientRect();
-                if (rect.width === 0 || rect.height === 0) return;
-
-                scratchCanvas.width = rect.width;
-                scratchCanvas.height = rect.height;
-
-                var grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
-                grad.addColorStop(0, '#B5904F');
-                grad.addColorStop(0.32, '#E6CFA0');
-                grad.addColorStop(0.55, '#C9A86A');
-                grad.addColorStop(0.85, '#9A783C');
-                grad.addColorStop(1, '#E6CFA0');
-
-                sCtx.globalCompositeOperation = 'source-over';
-                sCtx.fillStyle = grad;
-                sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-
-                sCtx.strokeStyle = 'rgba(255,255,255,0.22)';
-                sCtx.lineWidth = 1;
-                for (var s = -scratchCanvas.height; s < scratchCanvas.width; s += 14) {
-                    sCtx.beginPath();
-                    sCtx.moveTo(s, 0);
-                    sCtx.lineTo(s + scratchCanvas.height, scratchCanvas.height);
-                    sCtx.stroke();
-                }
-
-                sCtx.fillStyle = '#360D14';
-                sCtx.font = '600 13px "Cormorant Garamond", serif';
-                sCtx.textAlign = 'center';
-                sCtx.textBaseline = 'middle';
-                sCtx.fillText('✦  SCRATCH HERE TO REVEAL  ✦', scratchCanvas.width / 2, scratchCanvas.height / 2);
-            }
-
-            function getPointerPos(e) {
-                var rect = scratchCanvas.getBoundingClientRect();
-                var clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
-                var clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
-                return { x: clientX - rect.left, y: clientY - rect.top };
-            }
-
-            function scratchAt(e) {
-                if (!isScratching || isRevealed) return;
-                e.preventDefault();
-                var pos = getPointerPos(e);
-                sCtx.globalCompositeOperation = 'destination-out';
-                sCtx.beginPath();
-                sCtx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
-                sCtx.fill();
-                checkScratchProgress();
-            }
-
-            function checkScratchProgress() {
-                try {
-                    var imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-                    var transparentPixels = 0;
-                    var totalPixels = imgData.length / 4;
-                    for (var idx = 3; idx < imgData.length; idx += 40) {
-                        if (imgData[idx] < 128) transparentPixels++;
-                    }
-                    if (transparentPixels / (totalPixels / 10) > 0.4) {
-                        isRevealed = true;
-                        scratchCanvas.style.opacity = '0';
-                        scratchCanvas.style.pointerEvents = 'none';
-                        scratchStatus.textContent = 'We can’t wait to celebrate with you! ♥';
-                        var rect = scratchCanvas.getBoundingClientRect();
-                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
-                    }
-                } catch (err) {}
-            }
-
-            scratchCanvas.addEventListener('mousedown', function (e) { isScratching = true; scratchAt(e); });
-            scratchCanvas.addEventListener('mousemove', scratchAt);
-            window.addEventListener('mouseup', function () { isScratching = false; });
-
-            scratchCanvas.addEventListener('touchstart', function (e) { isScratching = true; scratchAt(e); }, { passive: false });
-            scratchCanvas.addEventListener('touchmove', scratchAt, { passive: false });
-            window.addEventListener('touchend', function () { isScratching = false; });
-
-            /* ==========================================================
-               5. LIVE COUNTDOWN (March 18, 2028 • 4:00 PM UTC+8)
-               ========================================================== */
-            var targetDate = new Date('2028-03-18T16:00:00+08:00').getTime();
-
-            function updateCountdown() {
-                var now = Date.now();
-                var diff = Math.max(0, targetDate - now);
-                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                var minutes = Math.floor((diff / (1000 * 60)) % 60);
-                var seconds = Math.floor((diff / 1000) % 60);
-
-                document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
-                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-            }
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-
-            /* ==========================================================
-               6. INTERACTIVE DRESS CODE SWATCHES
-               ========================================================== */
-            var swatchBtns = document.querySelectorAll('.swatch-btn');
-            var swatchLabel = document.getElementById('swatch-label');
-            swatchBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    swatchBtns.forEach(function (b) { b.classList.remove('ring-gold', 'scale-110'); });
-                    btn.classList.add('ring-gold', 'scale-110');
-                    swatchLabel.textContent = btn.getAttribute('data-color');
-                });
-            });
-
-            /* ==========================================================
-               7. RSVP FORM SUBMISSION & CONFIRMATION
-               ========================================================== */
-            var rsvpForm = document.getElementById('rsvp-form');
-            var rsvpConfirm = document.getElementById('rsvp-confirmation');
-            var rsvpConfirmText = document.getElementById('rsvp-confirm-text');
-            var rsvpResetBtn = document.getElementById('rsvp-reset-btn');
-
-            rsvpForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                var name = document.getElementById('guest-name').value.trim();
-                var attendance = document.querySelector('input[name="attendance"]:checked').value;
-                var count = document.getElementById('guest-count').value;
-
-                rsvpForm.classList.add('hidden');
-                rsvpConfirm.classList.remove('hidden');
-
-                if (attendance === 'Joyfully Accepts') {
-                    rsvpConfirmText.textContent = 'Dearest ' + name + ', we have saved ' + count + ' seat' + (count > 1 ? 's' : '') + ' for you at Flor\'s Garden. See you on March 18, 2028!';
-                    spawnBurst(window.innerWidth / 2, window.innerHeight * 0.6, 38);
-                } else {
-                    rsvpConfirmText.textContent = 'Thank you for letting us know, ' + name + '. You will be warmly missed on our special day!';
-                }
-            });
-
-            rsvpResetBtn.addEventListener('click', function () {
-                rsvpConfirm.classList.add('hidden');
-                rsvpForm.classList.remove('hidden');
-            });
-
-            /* ==========================================================
-               8. SCROLL REVEAL OBSERVER
-               ========================================================== */
-            if ('IntersectionObserver' in window) {
-                var observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) entry.target.classList.add('visible');
-                    });
-                }, { threshold: 0.12 });
-
-                document.querySelectorAll('.reveal').forEach(function (el) {
-                    observer.observe(el);
-                });
-            } else {
-                document.querySelectorAll('.reveal').forEach(function (el) {
-                    el.classList.add('visible');
-                });
-            }
-        })();
-    </script>
+      const target = new Date("2028-03-18T15:00:00+08:00").getTime();
+      const cd = document.getElementById("countdown");
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        cd.textContent = d + " days · " + h + " hrs · " + m + " mins to go";
+      }
+      tick();
+      setInterval(tick, 60000);
+    })();
+  </script>
 </body>
 </html>
