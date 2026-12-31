@@ -9,12 +9,10 @@
     2. Save your 4-frame sepia photobooth strip image in the SAME folder as:
          photostrip.jpg
        (If it isn't uploaded yet, a classy styled placeholder is shown.)
-    3. Save your baroque plate image in the SAME folder as:
-         baroque-plate.png
-    4. Save your background song in the SAME folder as:
+    3. Save your background song in the SAME folder as:
          music.mp3
        (If it isn't uploaded yet, a soft Web Audio chime plays as fallback.)
-    5. All events are set strictly at Flor's Garden, Antipolo City, Rizal.
+    4. All events are set strictly at Flor's Garden, Antipolo City, Rizal.
     ==========================================================================
     -->
     <meta charset="UTF-8" />
@@ -44,7 +42,7 @@
                         ink: '#2a181a',
                     },
                     fontFamily: {
-                        script: ['"Pinyon Script"', '"Great Vibes"', 'cursive'],
+                        script: ['"Great Vibes"', '"Pinyon Script"', 'cursive'],
                         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
                     }
                 }
@@ -127,49 +125,109 @@
             pointer-events: none;
         }
 
-        /* Static Baroque Plate Backdrop + Centered Printing Strip */
-        .dispenser-plate {
+        /* Realistic 3D Framed Photobooth Dispenser Slot */
+        .dispenser-bezel {
             position: relative;
-            width: min(310px, 84vw);
-            height: min(56vh, 450px);
-            min-height: 350px;
-            background: url('./baroque-plate.png') center / contain no-repeat;
-            filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.62));
+            width: 196px;
+            max-width: 58vw;
+            height: min(48vh, 396px);
+            min-height: 316px;
+            padding: 16px 14px 18px;
+            border-radius: 26px 26px 22px 22px;
+            background: linear-gradient(
+                145deg,
+                #e6dcc8 0%,
+                #9d8c74 22%,
+                #f3ece0 48%,
+                #6b5d4d 74%,
+                #cbb99b 100%
+            );
+            border: 1px solid rgba(230, 207, 160, 0.72);
+            box-shadow:
+                0 24px 48px rgba(0, 0, 0, 0.68),
+                0 0 0 4px rgba(50, 8, 15, 0.55),
+                0 0 0 5.5px rgba(200, 168, 107, 0.45),
+                inset 0 2px 4px rgba(255, 255, 255, 0.45),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.55);
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+        }
+        .dispenser-bezel::before {
+            content: "";
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 68%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(24, 6, 9, 0.55);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+            pointer-events: none;
+        }
+        .dispenser-slot-lip,
+        .photostrip-track,
+        .photostrip-paper {
             pointer-events: none;
         }
 
+        /* Inner Metallic Recessed Well */
         .dispenser-well {
             position: relative;
-            width: 146px;
-            height: 68%;
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
             overflow: hidden;
+            background: linear-gradient(
+                180deg,
+                #121110 0%,
+                #262422 14%,
+                #4d4946 42%,
+                #78736e 76%,
+                #3c3937 100%
+            );
+            box-shadow:
+                inset 0 18px 26px rgba(0, 0, 0, 0.92),
+                inset 0 -10px 18px rgba(0, 0, 0, 0.55),
+                inset 8px 0 14px rgba(0, 0, 0, 0.45),
+                inset -8px 0 14px rgba(0, 0, 0, 0.45);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
+            padding: 8px 8px 0;
+        }
+
+        /* Top Dark Slot Lip */
+        .dispenser-slot-lip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(180deg, #090808 0%, #1c1a19 70%, rgba(28, 26, 25, 0) 100%);
+            z-index: 10;
             pointer-events: none;
         }
 
-        /* Natural, unhurried, smooth photostrip printing glide */
+        /* Animated Photobooth Strip Sliding Down (slightly slower, smooth glide) */
         .photostrip-track {
             width: 100%;
+            height: 100%;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             will-change: transform;
-            pointer-events: none;
-            -webkit-animation: printStripSmooth 3.4s cubic-bezier(0.25, 0.85, 0.35, 1) 0.25s both;
-            animation: printStripSmooth 3.4s cubic-bezier(0.25, 0.85, 0.35, 1) 0.25s both;
+            -webkit-animation: slideStripOut 4.6s cubic-bezier(0.22, 0.85, 0.32, 1) 0.2s both;
+            animation: slideStripOut 4.6s cubic-bezier(0.22, 0.85, 0.32, 1) 0.2s both;
         }
 
-        @-webkit-keyframes printStripSmooth {
-            0%   { -webkit-transform: translate3d(0, -108%, 0); }
+        @-webkit-keyframes slideStripOut {
+            0%   { -webkit-transform: translate3d(0, -100%, 0); }
             100% { -webkit-transform: translate3d(0, 0%, 0); }
         }
-        @keyframes printStripSmooth {
-            0%   { transform: translate3d(0, -108%, 0); }
+        @keyframes slideStripOut {
+            0%   { transform: translate3d(0, -100%, 0); }
             100% { transform: translate3d(0, 0%, 0); }
         }
 
@@ -178,11 +236,8 @@
             background: #f6f1ea;
             padding: 5px 5px 8px;
             border-radius: 2px;
-            box-shadow:
-                0 12px 24px rgba(36, 20, 14, 0.32),
-                0 3px 8px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
             overflow: hidden;
-            pointer-events: none;
         }
 
         .photostrip-paper img {
@@ -307,19 +362,20 @@
          ========================================== -->
     <div id="welcome-overlay" class="maroon-velvet" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
         <!-- Top Header -->
-        <div class="text-center mt-3">
-            <p class="font-serif text-[13px] sm:text-[15px] tracking-[0.36em] uppercase text-goldLight/95">
-                A Special Invitation From
+        <div class="text-center mt-2">
+            <p class="font-serif text-[13px] sm:text-[14px] tracking-[0.26em] uppercase text-goldLight/90 font-normal">
+                YOU&rsquo;VE GOT MAIL FROM
             </p>
-            <h1 class="font-script text-[60px] sm:text-[72px] text-ivory leading-[1.02] mt-2 drop-shadow-md">
-                Harvey &amp; Mari Grace
+            <h1 class="font-script text-[54px] sm:text-[64px] text-ivory leading-[0.98] mt-2 drop-shadow-md font-normal">
+                Harvey &amp;<br>Mari Grace
             </h1>
         </div>
 
-        <!-- Centerpiece: Baroque Plate Photobooth Dispenser -->
-        <div class="my-auto py-2 flex flex-col items-center">
-            <div class="dispenser-plate">
+        <!-- Centerpiece: 3D Brushed-Silver Photobooth Dispenser Slot -->
+        <div class="my-auto py-3 flex flex-col items-center">
+            <div class="dispenser-bezel">
                 <div class="dispenser-well">
+                    <div class="dispenser-slot-lip"></div>
                     <div class="photostrip-track">
                         <div class="photostrip-paper">
                             <!-- Real photostrip image (uploaded to repo root as photostrip.jpg) -->
