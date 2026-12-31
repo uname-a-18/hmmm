@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Mari Grace &amp; Harvey — Wedding Invitation</title>
+  <title>Harvey &amp; Mari Grace — Wedding Invitation</title>
   <style>
     :root {
       --maroon: #5a1f29;
       --maroon-dark: #3e131b;
       --ivory: #f7f3ec;
       --gold: #c6a46c;
+      --sage: #6d7b6c;
       --ink: #2b211e;
     }
 
@@ -116,7 +117,7 @@
     #invite-content {
       max-width: 640px;
       margin: 0 auto;
-      padding: 48px 20px 80px;
+      padding: 56px 20px 88px;
       text-align: center;
     }
 
@@ -133,12 +134,94 @@
       font-size: 12px;
       cursor: pointer;
     }
+
+    /* Scratch-to-Reveal Date Card */
+    .scratch-section {
+      margin: 28px auto;
+      max-width: 480px;
+    }
+
+    .scratch-label {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    .scratch-card {
+      position: relative;
+      border-top: 1px solid rgba(198, 164, 108, 0.7);
+      border-bottom: 1px solid rgba(198, 164, 108, 0.7);
+      padding: 24px 16px;
+      background: #fbf8f3;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .date-line-primary {
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--maroon-dark);
+      margin: 0 0 8px;
+    }
+
+    .date-line-secondary {
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: var(--sage);
+      margin: 0;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.45s ease;
+    }
+
+    #scratch-canvas.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reveal-btn {
+      margin-top: 10px;
+      border: none;
+      background: transparent;
+      color: var(--maroon);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 24px auto 0;
+      max-width: 380px;
+      text-align: left;
+    }
+
+    .timeline li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(198, 164, 108, 0.25);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
-  <!-- Optional real MP3 (recommended for iOS Safari): upload music.mp3 next to index.html -->
-  <audio id="bg-audio" preload="none" loop playsinline>
-    <!-- <source src="./music.mp3" type="audio/mpeg" /> -->
+  <!-- Upload your downloaded MP3 to the repo root as: music.mp3 -->
+  <audio id="bg-audio" preload="auto" loop playsinline>
+    <source src="./music.mp3" type="audio/mpeg" />
   </audio>
 
   <button id="music-btn" class="music-toggle" type="button" aria-label="Toggle music">Music: Off</button>
@@ -148,7 +231,7 @@
       <div class="flap">
         <div>
           <div style="font-style:italic;font-size:20px;">The Wedding of</div>
-          <div style="font-size:13px;letter-spacing:0.14em;margin-top:6px;">MARI GRACE &amp; HARVEY</div>
+          <div style="font-size:13px;letter-spacing:0.14em;margin-top:6px;">HARVEY &amp; MARI GRACE</div>
         </div>
       </div>
     </div>
@@ -156,19 +239,35 @@
     <button id="seal-btn" class="seal-btn" type="button" aria-label="Tap wax seal to open">HM</button>
 
     <div style="text-align:center;">
-      <div style="font-size:20px;letter-spacing:0.08em;">MARI GRACE &amp; HARVEY</div>
-      <div style="font-size:14px;opacity:0.8;margin:6px 0 16px;">Flor’s Garden, Philippines · March 18, 2028</div>
+      <div style="font-size:20px;letter-spacing:0.08em;">HARVEY &amp; MARI GRACE</div>
+      <div style="font-size:14px;opacity:0.8;margin:6px 0 16px;">Flor’s Garden, Philippines · Date Hidden Inside</div>
       <button id="open-btn" class="open-cta" type="button">Tap to Open Invitation</button>
     </div>
   </div>
 
   <main id="invite-content">
     <p style="letter-spacing:0.18em;font-size:12px;color:var(--maroon);">GARDEN CELEBRATION</p>
-    <h1 style="font-weight:normal;font-size:36px;margin:8px 0;">Mari Grace &amp; Harvey</h1>
-    <p>Saturday, March 18, 2028</p>
+    <h1 style="font-weight:normal;font-size:36px;margin:8px 0;">Harvey &amp; Mari Grace</h1>
     <p><strong>Flor’s Garden</strong>, Philippines</p>
-    <p>Reception &amp; Catering by <strong>Madriaga’s</strong></p>
-    <hr style="border:none;border-top:1px solid rgba(198,164,108,0.45);margin:28px 0;" />
+    <p style="font-size:14px;opacity:0.82;">Ceremony through dinner at Flor’s Garden</p>
+
+    <section class="scratch-section" aria-label="Scratch to reveal wedding date">
+      <div class="scratch-label">Scratch to Reveal the Date</div>
+      <div class="scratch-card" id="scratch-card">
+        <p class="date-line-primary">SATURDAY, THE EIGHTEENTH OF MARCH</p>
+        <p class="date-line-secondary">TWO THOUSAND AND TWENTY-EIGHT</p>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <button id="reveal-date-btn" class="reveal-btn" type="button">Tap to reveal instantly</button>
+    </section>
+
+    <ul class="timeline" aria-label="Order of events">
+      <li><span>Garden Ceremony</span><span>Flor’s Garden</span></li>
+      <li><span>Cocktail Hour</span><span>Flor’s Garden</span></li>
+      <li><span>Dinner Reception</span><span>Flor’s Garden</span></li>
+    </ul>
+
+    <hr style="border:none;border-top:1px solid rgba(198,164,108,0.45);margin:32px 0;" />
     <div id="countdown" style="font-size:18px;"></div>
   </main>
 
@@ -260,9 +359,9 @@
           overlay.classList.add("is-done");
         }, 420);
 
-        // Hard fallback so Safari can never stay stuck on the cover
         setTimeout(function () {
           overlay.style.display = "none";
+          initScratchCard();
         }, 1250);
       }
 
@@ -273,6 +372,85 @@
       musicBtn.addEventListener("click", function () {
         if (musicPlaying) stopMusic();
         else enableMusic();
+      });
+
+      // Scratch-to-reveal date foil
+      const scratchCard = document.getElementById("scratch-card");
+      const canvas = document.getElementById("scratch-canvas");
+      const revealBtn = document.getElementById("reveal-date-btn");
+      let scratchReady = false;
+      let isDrawing = false;
+      let revealed = false;
+
+      function initScratchCard() {
+        if (scratchReady || !canvas || !scratchCard) return;
+        scratchReady = true;
+        const rect = scratchCard.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, "#d7be8f");
+        grad.addColorStop(0.5, "#c6a46c");
+        grad.addColorStop(1, "#a8844c");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        ctx.fillStyle = "#3e131b";
+        ctx.font = "600 13px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("SCRATCH FOIL TO REVEAL DATE", rect.width / 2, rect.height / 2);
+      }
+
+      function revealDate() {
+        if (revealed) return;
+        revealed = true;
+        canvas.classList.add("is-revealed");
+        revealBtn.textContent = "Date revealed";
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (revealed) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const ctx = canvas.getContext("2d");
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        for (let i = 3; i < img.length; i += 16) {
+          if (img[i] === 0) cleared += 1;
+        }
+        const total = img.length / 16;
+        if (total > 0 && cleared / total > 0.45) {
+          revealDate();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        initScratchCard();
+        isDrawing = true;
+        scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!isDrawing) return;
+        scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener("pointerup", function () {
+        isDrawing = false;
+      });
+      revealBtn.addEventListener("click", function () {
+        initScratchCard();
+        revealDate();
       });
 
       const target = new Date("2028-03-18T15:00:00+08:00").getTime();
