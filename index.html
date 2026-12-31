@@ -9,10 +9,12 @@
     2. Save your 4-frame sepia photobooth strip image in the SAME folder as:
          photostrip.jpg
        (If it isn't uploaded yet, a classy styled placeholder is shown.)
-    3. Save your background song in the SAME folder as:
+    3. Save your baroque plate image in the SAME folder as:
+         baroque-plate.png
+    4. Save your background song in the SAME folder as:
          music.mp3
        (If it isn't uploaded yet, a soft Web Audio chime plays as fallback.)
-    4. All events are set strictly at Flor's Garden, Antipolo City, Rizal.
+    5. All events are set strictly at Flor's Garden, Antipolo City, Rizal.
     ==========================================================================
     -->
     <meta charset="UTF-8" />
@@ -125,98 +127,49 @@
             pointer-events: none;
         }
 
-        /* Vintage Baroque Plate Dispenser */
+        /* Static Baroque Plate Backdrop + Centered Printing Strip */
         .dispenser-plate {
             position: relative;
-            width: min(300px, 84vw);
-            height: min(54vh, 430px);
-            min-height: 340px;
+            width: min(310px, 84vw);
+            height: min(56vh, 450px);
+            min-height: 350px;
+            background: url('./baroque-plate.png') center / contain no-repeat;
+            filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.62));
             display: flex;
             align-items: center;
             justify-content: center;
-            filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65));
             pointer-events: none;
         }
-
-        .dispenser-plate-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        .plate-slot-assembly {
-            position: relative;
-            z-index: 2;
-            width: 148px;
-            height: 76%;
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            pointer-events: none;
-        }
-
-        .plate-slot-opening {
-            position: relative;
-            width: 100%;
-            height: 14px;
-            border-radius: 999px;
-            background: linear-gradient(180deg, #16110e 0%, #3d332a 60%, #7d6f5d 100%);
-            box-shadow:
-                inset 0 4px 8px rgba(0, 0, 0, 0.9),
-                0 1px 0 rgba(255, 252, 244, 0.75);
-            z-index: 10;
-            flex-shrink: 0;
-        }
-
-        .plate-slot-opening::before,
-        .plate-slot-opening::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #f4efe4, #685c4d);
-            box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.8);
-        }
-        .plate-slot-opening::before { left: 7px; }
-        .plate-slot-opening::after { right: 7px; }
 
         .dispenser-well {
             position: relative;
-            width: calc(100% - 14px);
-            flex: 1;
-            margin-top: -6px;
+            width: 146px;
+            height: 68%;
             overflow: hidden;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
-            padding: 6px 4px 0;
+            pointer-events: none;
         }
 
-        /* Animated Photobooth Strip Sliding Down (smooth continuous glide) */
+        /* Natural, unhurried, smooth photostrip printing glide */
         .photostrip-track {
             width: 100%;
-            height: 100%;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
             will-change: transform;
             pointer-events: none;
-            -webkit-animation: slideStripOut 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-            animation: slideStripOut 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+            -webkit-animation: printStripSmooth 3.4s cubic-bezier(0.25, 0.85, 0.35, 1) 0.25s both;
+            animation: printStripSmooth 3.4s cubic-bezier(0.25, 0.85, 0.35, 1) 0.25s both;
         }
 
-        @-webkit-keyframes slideStripOut {
-            0%   { -webkit-transform: translate3d(0, -100%, 0); }
+        @-webkit-keyframes printStripSmooth {
+            0%   { -webkit-transform: translate3d(0, -108%, 0); }
             100% { -webkit-transform: translate3d(0, 0%, 0); }
         }
-        @keyframes slideStripOut {
-            0%   { transform: translate3d(0, -100%, 0); }
+        @keyframes printStripSmooth {
+            0%   { transform: translate3d(0, -108%, 0); }
             100% { transform: translate3d(0, 0%, 0); }
         }
 
@@ -225,7 +178,9 @@
             background: #f6f1ea;
             padding: 5px 5px 8px;
             border-radius: 2px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.36);
+            box-shadow:
+                0 12px 24px rgba(36, 20, 14, 0.32),
+                0 3px 8px rgba(0, 0, 0, 0.18);
             overflow: hidden;
             pointer-events: none;
         }
@@ -361,92 +316,32 @@
             </h1>
         </div>
 
-        <!-- Centerpiece: Vintage Baroque Plate Photobooth Dispenser -->
+        <!-- Centerpiece: Baroque Plate Photobooth Dispenser -->
         <div class="my-auto py-2 flex flex-col items-center">
             <div class="dispenser-plate">
-                <svg class="dispenser-plate-svg" viewBox="0 0 320 460" fill="none" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="antiquePlateGrad" x1="20" y1="20" x2="300" y2="440" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#e8dec8" />
-                            <stop offset="22%" stop-color="#b9ab92" />
-                            <stop offset="48%" stop-color="#f2ece0" />
-                            <stop offset="76%" stop-color="#8b7d69" />
-                            <stop offset="100%" stop-color="#d5c7ad" />
-                        </linearGradient>
-                        <linearGradient id="plateInnerShade" x1="160" y1="50" x2="160" y2="410" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#d7cbb4" stop-opacity="0.7" />
-                            <stop offset="50%" stop-color="#f5f0e6" stop-opacity="0.92" />
-                            <stop offset="100%" stop-color="#9e907b" stop-opacity="0.72" />
-                        </linearGradient>
-                    </defs>
+                <div class="dispenser-well">
+                    <div class="photostrip-track">
+                        <div class="photostrip-paper">
+                            <!-- Real photostrip image (uploaded to repo root as photostrip.jpg) -->
+                            <img id="photostrip-img"
+                                 src="./photostrip.jpg"
+                                 alt="Harvey and Mari Grace sepia photobooth strip"
+                                 onerror="this.style.display='none'; document.getElementById('photostrip-fallback').style.display='flex';" />
 
-                    <!-- Top Baroque Crest -->
-                    <path d="M160 12 C145 24, 134 38, 118 42 C102 46, 94 34, 82 44 C94 56, 112 58, 132 54 L188 54 C208 58, 226 56, 238 44 C226 34, 218 46, 202 42 C186 38, 175 24, 160 12 Z"
-                          fill="url(#antiquePlateGrad)" stroke="#685b49" stroke-width="1.5" />
-                    <circle cx="160" cy="36" r="7" fill="#e9dec8" stroke="#6f614f" stroke-width="1.3" />
-
-                    <!-- Scalloped Outer Plate Body -->
-                    <path d="M72 56
-                             C52 56, 40 72, 42 94
-                             C24 106, 22 132, 34 150
-                             C26 196, 26 264, 34 310
-                             C22 328, 24 354, 42 366
-                             C40 388, 52 404, 72 404
-                             L248 404
-                             C268 404, 280 388, 278 366
-                             C296 354, 298 328, 286 310
-                             C294 264, 294 196, 286 150
-                             C298 132, 296 106, 278 94
-                             C280 72, 268 56, 248 56 Z"
-                          fill="url(#antiquePlateGrad)" stroke="#5b4f3f" stroke-width="2" />
-
-                    <!-- Inner Recessed Bevel -->
-                    <path d="M82 70
-                             C65 70, 55 83, 56 102
-                             C40 112, 39 134, 49 150
-                             C42 194, 42 266, 49 310
-                             C39 326, 40 348, 56 358
-                             C55 377, 65 390, 82 390
-                             L238 390
-                             C255 390, 265 377, 264 358
-                             C280 348, 281 326, 271 310
-                             C278 266, 278 194, 271 150
-                             C281 134, 280 112, 264 102
-                             C265 83, 255 70, 238 70 Z"
-                          fill="url(#plateInnerShade)" stroke="#9a8b74" stroke-width="1.4" />
-
-                    <!-- Bottom Baroque Crest -->
-                    <path d="M160 448 C145 436, 134 422, 118 418 C102 414, 94 426, 82 416 C94 404, 112 402, 132 406 L188 406 C208 402, 226 404, 238 416 C226 426, 218 414, 202 418 C186 422, 175 436, 160 448 Z"
-                          fill="url(#antiquePlateGrad)" stroke="#685b49" stroke-width="1.5" />
-                    <circle cx="160" cy="424" r="6" fill="#e9dec8" stroke="#6f614f" stroke-width="1.3" />
-                </svg>
-
-                <div class="plate-slot-assembly">
-                    <div class="plate-slot-opening"></div>
-                    <div class="dispenser-well">
-                        <div class="photostrip-track">
-                            <div class="photostrip-paper">
-                                <!-- Real photostrip image (uploaded to repo root as photostrip.jpg) -->
-                                <img id="photostrip-img"
-                                     src="./photostrip.jpg"
-                                     alt="Harvey and Mari Grace sepia photobooth strip"
-                                     onerror="this.style.display='none'; document.getElementById('photostrip-fallback').style.display='flex';" />
-
-                                <!-- Classy 4-frame fallback shown only if photostrip.jpg isn't uploaded yet -->
-                                <div id="photostrip-fallback" class="hidden flex-col gap-[4px] w-full">
-                                    <div class="aspect-[4/3] w-full bg-[#3a2a26] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
-                                        <span class="font-script text-xl leading-none">H &amp; M</span>
-                                        <span class="font-serif text-[8px] tracking-[0.22em] uppercase mt-1 opacity-75">Frame 01</span>
-                                    </div>
-                                    <div class="aspect-[4/3] w-full bg-[#47342f] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
-                                        <span class="font-serif italic text-xs">Forever &amp; Always</span>
-                                    </div>
-                                    <div class="aspect-[4/3] w-full bg-[#3a2a26] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
-                                        <span class="font-serif text-[9px] tracking-[0.2em] uppercase">Flor&rsquo;s Garden</span>
-                                    </div>
-                                    <div class="aspect-[4/3] w-full bg-[#47342f] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
-                                        <span class="font-serif text-[9px] tracking-[0.24em] uppercase">03 · 18 · 2028</span>
-                                    </div>
+                            <!-- Classy 4-frame fallback shown only if photostrip.jpg isn't uploaded yet -->
+                            <div id="photostrip-fallback" class="hidden flex-col gap-[4px] w-full">
+                                <div class="aspect-[4/3] w-full bg-[#3a2a26] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
+                                    <span class="font-script text-xl leading-none">H &amp; M</span>
+                                    <span class="font-serif text-[8px] tracking-[0.22em] uppercase mt-1 opacity-75">Frame 01</span>
+                                </div>
+                                <div class="aspect-[4/3] w-full bg-[#47342f] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
+                                    <span class="font-serif italic text-xs">Forever &amp; Always</span>
+                                </div>
+                                <div class="aspect-[4/3] w-full bg-[#3a2a26] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
+                                    <span class="font-serif text-[9px] tracking-[0.2em] uppercase">Flor&rsquo;s Garden</span>
+                                </div>
+                                <div class="aspect-[4/3] w-full bg-[#47342f] rounded-[1px] flex flex-col items-center justify-center text-ivory/80">
+                                    <span class="font-serif text-[9px] tracking-[0.24em] uppercase">03 · 18 · 2028</span>
                                 </div>
                             </div>
                         </div>
