@@ -109,8 +109,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+            justify-content: center;
+            gap: 20px;
+            padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
             cursor: pointer;
             touch-action: manipulation;
             opacity: 1;
@@ -362,17 +363,19 @@
          ========================================== -->
     <div id="welcome-overlay" class="maroon-velvet" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
         <!-- Top Header -->
-        <div class="text-center mt-2">
+        <div class="text-center">
             <p class="font-serif text-[13px] sm:text-[14px] tracking-[0.26em] uppercase text-goldLight/90 font-normal">
                 YOU&rsquo;VE GOT MAIL FROM
             </p>
-            <h1 class="font-script text-[54px] sm:text-[64px] text-ivory leading-[0.98] mt-2 drop-shadow-md font-normal">
-                Harvey &amp;<br>Mari Grace
+            <h1 class="font-serif text-[28px] sm:text-[32px] tracking-[0.28em] uppercase text-ivory leading-[1.15] mt-2 drop-shadow-md font-normal">
+                Harvey<br>
+                <span class="block text-[16px] sm:text-[18px] tracking-[0.2em] text-goldLight/90 my-0.5">&amp;</span>
+                Mari Grace
             </h1>
         </div>
 
         <!-- Centerpiece: 3D Brushed-Silver Photobooth Dispenser Slot -->
-        <div class="my-auto py-3 flex flex-col items-center">
+        <div class="flex flex-col items-center">
             <div class="dispenser-bezel">
                 <div class="dispenser-well">
                     <div class="dispenser-slot-lip"></div>
@@ -407,7 +410,7 @@
         </div>
 
         <!-- Bottom Prompt -->
-        <div class="text-center mb-3">
+        <div class="text-center">
             <p class="font-serif text-[12px] tracking-[0.36em] uppercase text-goldLight pulse-soft">
                 Tap to Open Invitation
             </p>
